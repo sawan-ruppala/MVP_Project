@@ -1,3 +1,42 @@
+<?php
+session_start();
+include "db.php";
+
+$error = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    //gets the information from the user
+    $email = trim($_POST["email"]);
+    $password = $_POST["password"];
+
+    //looks for the user with that email
+    $stmt = $conn->prepare("SELECT id, first_name, password FROM users WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+
+    
+    $user_info = $stmt->get_result();
+
+    //returns the users info as an object
+    $user = $user_info->fetch_assoc();
+
+    //checks the user exists and the password matches the hash in the db
+    if ($user && password_verify($password, $user["password"])) {
+
+        //stores the user's information while logged in
+        $_SESSION["user_id"] = $user["id"];
+
+        header("Location: dashboard.php");
+        exit();
+    }
+
+    else {
+        $error = "Wrong email or password.";
+    }
+}
+?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -14,6 +53,13 @@
     <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
         <h2 class="text-2xl font-bold text-center text-black mb-1">Login</h2>
         <p class="text-sm text-center text-gray-500 mb-6">Welcome back to MVP</p>
+
+        <?php
+        //for any errors that need to echo
+        if ($error != "") {
+            echo "<p class='text-red-500 text-sm mb-4'>" . $error . "</p>";
+        }
+        ?>
 
         <form method="POST" class="space-y-4">
 
