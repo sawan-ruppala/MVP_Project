@@ -1,3 +1,69 @@
+<?php
+
+//Sawan Notes:
+//Used to remove errors from showing on the page
+error_reporting(0);
+ini_set("display_errors", 0);
+
+//starts session
+session_start();
+include "db.php";
+
+//blank variable storing any errors after registration like invalid email or wrong password
+$error = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    //gets the information from the user
+    $first_name = trim($_POST["first_name"]);
+    $last_name = trim($_POST["last_name"]);
+    $email = trim($_POST["email"]);
+    $password = $_POST["password"];
+    $confirm_password = $_POST["confirm_password"];
+
+    //filter_var checks if the email is valid, if not it will return an error
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Please enter a valid email.";
+    }
+
+    //checks if both passwords in the two input fields match
+    elseif ($password !== $confirm_password) {
+        $error = "Passwords do not match.";
+    }
+
+    else {
+        
+        //checks if the email is already exists in the mvp_db database
+        $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        //if the email exists, it would return one row
+        //aka the email exists in the database row and can't be used to register again
+        if ($result->num_rows > 0) {
+            $error = "That email is already registered.";
+        }
+
+
+        //creates the new user part
+        else {
+            //hashes the password so it is not stored as plain text
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
+            //saves the new user
+            $stmt = $conn->prepare("INSERT INTO users (first_name, last_name, email, password) VALUES (?, ?, ?, ?)");
+            $stmt->bind_param("ssss", $first_name, $last_name, $email, $hashed_password);
+            $stmt->execute();
+
+            //sends them to login after creating the account
+            header("Location: login.php");
+            exit();
+        }
+    }
+}
+?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -15,6 +81,15 @@
 
     <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
         <h2 class="text-2xl font-bold text-center text-black mb-1">Register</h2>
+
+        <?php
+      
+      //for any errors that need to show to user
+        if ($error != "") {
+            echo "<p class='text-red-500 text-sm mb-4'>" . $error . "</p>";
+        }
+      
+      ?>
 
         <form method="POST" class="space-y-4">
 
