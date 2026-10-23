@@ -1,4 +1,30 @@
 
+<?php
+
+//if the user has not signed in yet
+// will take them to login page
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+$_SESSION["address"] = $_POST['address'];
+$_SESSION["postal"] = $_POST['postal'];
+$_SESSION["title"] = $_POST['title'];
+$_SESSION["description"] = $_POST['description'];
+$_SESSION["hourly_cost"] = $_POST['hourly_cost'];
+
+ header("Location: apply_2.php");
+ exit;
+}
+
+
+
+?>
+
+
 <!-- //boilerplate code  -->
 
 <!DOCTYPE html>
