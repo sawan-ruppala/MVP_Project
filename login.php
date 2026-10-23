@@ -54,8 +54,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <div class="flex items-center justify-center min-h-screen bg-gray-100">
 
     <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
-        <div class="text-2xl font-bold text-center text-black mb-1">Login</h2>
-        <p class="text-sm text-center text-gray-500 mb-6">Welcome back to MVP</p>
+        <div class="text-2xl font-bold text-center text-black mb-1">Login</div>
+        <p class="text-sm text-center text-gray-500 mb-6">Welcome back</p>
 
   <!-- https://stackoverflow.com/questions/1100354/how-can-i-echo-html-in-php -->
 <?php if($error != "") { ?>

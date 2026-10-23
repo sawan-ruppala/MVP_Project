@@ -1,3 +1,13 @@
+<?php
+//starts the session only if it isn't already started
+
+//https://www.php.net/manual/en/function.session-status.php
+session_start();
+
+?>
+
+
+
 <!-- //boilerplate code  -->
 <!DOCTYPE html>
 <html lang="en">
@@ -19,19 +29,32 @@
             <div class="bg-black text-white text-lg font-bold px-2 py-1 rounded">MVP</div>
         </a>
 
+
+
+
         <div class="flex items-center gap-1">
             <a href="map.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">Search Driveways</a>
             <a href="my_driveway.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">My Driveways</a>
             <a href="my_bookings.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">My Bookings</a>
         </div>
 
-        <div>
-            <a href="logout.php" class="px-3 py-2 text-sm bg-black text-white rounded-md hover:bg-gray-800">
-                Log out
-            </a>
-        </div>
 
+
+        
+        <!-- https://stackoverflow.com/questions/1100354/how-can-i-echo-html-in-php -->
+
+        <?php if (isset($_SESSION["user_id"])) { ?>
+
+            <div>
+                <a href="logout.php" class="px-3 py-2 text-sm bg-black text-white rounded-md hover:bg-gray-800">
+                    Log out
+                </a>
+            </div>
+
+
+        <?php } ?>
 
     </div>
+
 
 </nav>
