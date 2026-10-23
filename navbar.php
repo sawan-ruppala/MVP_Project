@@ -15,7 +15,7 @@
     <!-- //max w - 6xl ensures that its the max width of the page at all times    -->
     <div class="max-w-6xl mx-auto px-6 py-4 ">
 
-        <a href="dashboard.php" class="flex">
+        <a href="map.php" class="flex">
             <div class="bg-black text-white text-lg font-bold px-2 py-1 rounded">MVP</div>
         </a>
         
