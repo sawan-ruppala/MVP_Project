@@ -31,6 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error = "Passwords do not match.";
     }
 
+    
     else {
         
         //checks if the email is already exists in the mvp_db database
@@ -48,7 +49,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         //creates the new user part
         else {
-            //hashes the password so it is not stored as plain text
+          
+        //hashes the password so it is not stored as plain text
+        //https://www.php.net/manual/en/function.password-hash.php
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
             //saves the new user
@@ -64,6 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
+  <!-- //boilerplate code  -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -75,20 +79,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
+<body>
 
-<body class="flex items-center justify-center min-h-screen bg-gray-100">
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+
 
     <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
-        <h2 class="text-2xl font-bold text-center text-black mb-1">Register</h2>
+        <div class="text-2xl font-bold text-center text-black mb-12">Register</div>
 
-        <?php
-      
-      //for any errors that need to show to user
-        if ($error != "") {
-            echo "<p class='text-red-500 text-sm mb-4'>" . $error . "</p>";
-        }
-      
-      ?>
+  <!-- https://stackoverflow.com/questions/1100354/how-can-i-echo-html-in-php -->
+<?php if($error != "") { ?>
+    <p class="text-red-500 text-sm mb-4"><?php echo $error ?></p>
+<?php } ?>
+
 
         <form method="POST" class="space-y-4">
 
@@ -105,7 +108,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md">
                 </div>
             </div>
-
 
             <div>
                 <label for="email" class="block text-xs text-gray-500 uppercase mb-1">Email</label>
@@ -137,5 +139,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
     </div>
+</div>
+
 </body>
+
 </html>

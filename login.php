@@ -27,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         //stores the user's information while logged in
         $_SESSION["user_id"] = $user["id"];
 
-        header("Location: dashboard.php");
+        header("Location: map.php");
         exit();
     }
 
@@ -37,6 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
+
+<!-- //boilerplate code  -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -48,19 +50,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </head>
 
 
-<body class="flex items-center justify-center min-h-screen bg-gray-100">
+<body>
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
 
     <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
-        <h2 class="text-2xl font-bold text-center text-black mb-1">Login</h2>
+        <div class="text-2xl font-bold text-center text-black mb-1">Login</h2>
         <p class="text-sm text-center text-gray-500 mb-6">Welcome back to MVP</p>
 
-        <?php
-        //for any errors that need to echo
-        if ($error != "") {
-            echo "<p class='text-red-500 text-sm mb-4'>" . $error . "</p>";
-        }
-        ?>
-
+  <!-- https://stackoverflow.com/questions/1100354/how-can-i-echo-html-in-php -->
+<?php if($error != "") { ?>
+    <p class="text-red-500 text-sm mb-4"><?php echo $error ?></p>
+<?php } ?>
+    
         <form method="POST" class="space-y-4">
 
             <div>
@@ -85,5 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </form>
 
     </div>
+</div>
 </body>
+
 </html>
