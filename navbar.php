@@ -13,11 +13,18 @@
 <nav class="bg-white border-b border-gray-200">
 
     <!-- //max w - 6xl ensures that its the max width of the page at all times    -->
-    <div class="max-w-6xl mx-auto px-6 py-4 ">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
 
-        <a href="map.php" class="flex">
+        <a href="map.php" class="flex items-center gap-2">
             <div class="bg-black text-white text-lg font-bold px-2 py-1 rounded">MVP</div>
         </a>
         
+        <div class="flex items-center gap-1">
+            <a href="map.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">Search Driveways</a>
+            <a href="my_driveway.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">My Driveways</a>
+            <a href="my_bookings.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">My Bookings</a>
+        </div>
+
     </div>
+
 </nav>
