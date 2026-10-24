@@ -52,6 +52,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         echo "all done for moving files, its tested";
 
+     $stmt = $conn->prepare("INSERT INTO application (owner_id, address, postal, title, description, hourly_cost, ownership,image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    
+    //binding param part,, very long binding 
+     $stmt -> bind_param("isssssss", $_SESSION['user_id'], $_SESSION['address'], 
+
+    $_SESSION['postal'], $_SESSION['title'], $_SESSION['description'], $_SESSION['hourly_cost'], $pdf, $image);
+
+
+     echo "all done for testing it sends to db";
+
 }
 
 ?>
