@@ -1,5 +1,10 @@
 <?php
 
+//note to sawan, ensure its in every page
+session_start();
+include "db.php";
+
+
 //if the user has not signed in yet
 // will take them to login page
 if (!isset($_SESSION['user_id'])) {
@@ -15,9 +20,37 @@ if (!isset($_SESSION['address'])) {
 }
 
 
+
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
+//Both of these comments were used to check if the image is a correct file type.
+    //https://stackoverflow.com/a/15595610
+    if ($_FILES["image"]["type"] != "image/png") {
+        echo "Image must be a PNG.";
+    }
 
+    //https://stackoverflow.com/a/15595610
+    //https://stackoverflow.com/a/52166378
+    if ($_FILES["ownership"]["type"] != "application/pdf") {
+        echo "Proof of ownership must be a PDF.";
+    }
+
+        $image = $_SESSION["user_id"] . ".png";
+        $pdf = $_SESSION["user_id"] . ".pdf";
+
+
+        $image_path = "driveway_pics/". $image;
+        $pdf_path = "ownership/". $pdf;
+
+        //https://www.w3schools.com/php/func_filesystem_move_uploaded_file.asp
+        //Used in previous web application class, it moves the image to the folder.
+        //https://stackoverflow.com/a/59892716
+        move_uploaded_file($_FILES["image"]["tmp_name"], $image_path);
+        move_uploaded_file($_FILES["ownership"]["tmp_name"], $pdf_path);
+
+        
+        echo "all done for moving files, its tested";
 
 }
 
@@ -38,6 +71,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
 <body>
+
+
 
     <form method="post" enctype="multipart/form-data">
         <label>Image (PNG for testing)</label><br>

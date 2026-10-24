@@ -1,6 +1,10 @@
 
 <?php
 
+//note to sawan, ensure its in every page
+session_start();
+include "db.php";
+
 //if the user has not signed in yet
 // will take them to login page
 if (!isset($_SESSION['user_id'])) {
