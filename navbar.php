@@ -2,8 +2,6 @@
 //starts the session only if it isn't already started
 
 //https://www.php.net/manual/en/function.session-status.php
-session_start();
-
 ?>
 
 
@@ -48,6 +46,18 @@ session_start();
             <div>
                 <a href="logout.php" class="px-3 py-2 text-sm bg-black text-white rounded-md hover:bg-gray-800">
                     Log out
+                </a>
+            </div>
+
+
+        <?php } ?>
+
+        <!-- if user hasnt even signed in yet, redirects them login page -->
+        <?php if (!isset($_SESSION["user_id"])) { ?>
+
+            <div>
+                <a href="login.php" class="px-3 py-2 text-sm bg-black text-white rounded-md hover:bg-gray-800">
+                    Log in
                 </a>
             </div>
 

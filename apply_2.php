@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
 
-
+<?php include "navbar.php"; ?>
 
     <form method="post" enctype="multipart/form-data">
         <label>Image (PNG for testing)</label><br>
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <label>Proof of Ownership (PDF for testing)</label><br>
         <input type="file" name="ownership" accept=".pdf" required><br><br>
 
-        <a href="apply_step1.php">Redo Part 1</a>
+        <a href="apply_1.php">Redo Part 1</a>
         <button type="submit">Submit Application</button>
     </form>
 

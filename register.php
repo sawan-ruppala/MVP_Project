@@ -80,6 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </head>
 
 <body>
+<?php include "navbar.php"; ?>
 
 <div class="flex items-center justify-center min-h-screen bg-gray-100">
 

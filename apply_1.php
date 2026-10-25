@@ -42,6 +42,7 @@ $_SESSION["hourly_cost"] = $_POST['hourly_cost'];
 
 
 <body>
+    <?php include "navbar.php"; ?>
     <div>Apply for a driveway part 1</div>
 
     <form method="post">
