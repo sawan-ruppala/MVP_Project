@@ -44,7 +44,7 @@
         <?php if (isset($_SESSION["user_id"])) { ?>
 
             <div>
-                <a href="logout.php" class="px-3 py-2 text-sm bg-black text-white rounded-md hover:bg-gray-800">
+                <a href="logout.php" class="px-4 py-2 text-sm bg-black text-white rounded-md hover:bg-gray-800">
                     Log out
                 </a>
             </div>
@@ -56,7 +56,7 @@
         <?php if (!isset($_SESSION["user_id"])) { ?>
 
             <div>
-                <a href="login.php" class="px-3 py-2 text-sm bg-black text-white rounded-md hover:bg-gray-800">
+                <a href="login.php" class="px-4 py-2 text-sm bg-black text-white rounded-md hover:bg-gray-800">
                     Log in
                 </a>
             </div>
