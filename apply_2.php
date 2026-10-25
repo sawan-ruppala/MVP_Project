@@ -59,8 +59,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $_SESSION['postal'], $_SESSION['title'], $_SESSION['description'], $_SESSION['hourly_cost'], $pdf, $image);
 
+    $stmt->execute();
+    
 
-     echo "all done for testing it sends to db";
 
 }
 
