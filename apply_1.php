@@ -68,8 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <label for="description" class="block text-xs text-gray-500 uppercase mb-1">Description</label>
             <textarea id="description" name="description" class="mb-8 w-full px-3 py-4 bg-gray-100 border border-gray-300 rounded-md" required></textarea>
 
-            <label for="hourly_cost" class="block text-xs text-gray-500 uppercase mb-1">Hourly Cost</label>
-            <input type="number" id="hourly_cost" name="hourly_cost" step="0.01" class="mb-4 w-1/2 px-3 py-2 bg-gray-100 border border-gray-300 rounded-md" required>
+            <label for="hourly_cost" class="block text-xs text-gray-500 uppercase mb-1">Hourly Cost ($)</label>
+            <input type="number" id="hourly_cost" name="hourly_cost" step="0.01" class="mb-4 w-1/4 px-3 py-2 bg-gray-100 border border-gray-300 rounded-md" required>
 
             <br><br>
             <button type="submit" class="rounded-md px-3 py-2 text-white bg-slate-500 transition duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-slate-600">Next Step</button>
