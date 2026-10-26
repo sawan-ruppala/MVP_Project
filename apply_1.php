@@ -28,7 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 ?>
 
 
-<!-- //boilerplate code  -->
 
 <!DOCTYPE html>
 <html lang="en">

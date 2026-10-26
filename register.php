@@ -51,7 +51,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         else {
           
         //hashes the password so it is not stored as plain text
-        //https://www.php.net/manual/en/function.password-hash.php
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
             //saves the new user

@@ -1,12 +1,4 @@
-<?php
-//starts the session only if it isn't already started
 
-//https://www.php.net/manual/en/function.session-status.php
-?>
-
-
-
-<!-- //boilerplate code  -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<!-- //boilerplate code  -->
+
 <nav class="bg-white border-b border-gray-200">
 
     <!-- //max w - 6xl ensures that its the max width of the page at all times    -->
@@ -39,7 +31,7 @@
 
 
         
-        <!-- https://stackoverflow.com/questions/1100354/how-can-i-echo-html-in-php -->
+       
 
         <?php if (isset($_SESSION["user_id"])) { ?>
 

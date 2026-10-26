@@ -30,8 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         echo "Image must be a PNG.";
     }
 
-    //https://stackoverflow.com/a/15595610
-    //https://stackoverflow.com/a/52166378
+
     if ($_FILES["ownership"]["type"] != "application/pdf") {
         echo "Proof of ownership must be a PDF.";
     }
@@ -46,8 +45,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $pdf_path = "ownership/". $pdf;
 
         //https://www.w3schools.com/php/func_filesystem_move_uploaded_file.asp
-        //Used in previous web application class, it moves the image to the folder.
-        //https://stackoverflow.com/a/59892716
         move_uploaded_file($_FILES["image"]["tmp_name"], $image_path);
         move_uploaded_file($_FILES["ownership"]["tmp_name"], $pdf_path);
 
@@ -76,8 +73,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 ?>
 
-
-<!-- //boilerplate code  -->
 
 <!DOCTYPE html>
 <html lang="en">

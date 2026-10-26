@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 ?>
 
 
-<!-- //boilerplate code  -->
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="text-2xl font-bold text-center text-black mb-1">Login</div>
         <p class="text-sm text-center text-gray-500 mb-6">Welcome back</p>
 
-  <!-- https://stackoverflow.com/questions/1100354/how-can-i-echo-html-in-php -->
+
 <?php if($error != "") { ?>
     <p class="text-red-500 text-sm mb-4"><?php echo $error ?></p>
 <?php } ?>
