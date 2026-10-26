@@ -36,6 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         echo "Proof of ownership must be a PDF.";
     }
 
+    else {
+
         $image = $_SESSION["user_id"] . ".png";
         $pdf = $_SESSION["user_id"] . ".pdf";
 
@@ -49,9 +51,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         move_uploaded_file($_FILES["image"]["tmp_name"], $image_path);
         move_uploaded_file($_FILES["ownership"]["tmp_name"], $pdf_path);
 
-        
-        echo "all done for moving files, its tested";
-
      $stmt = $conn->prepare("INSERT INTO application (owner_id, address, postal, title, description, hourly_cost, ownership,image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
     
     //binding param part,, very long binding 
@@ -60,7 +59,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $_SESSION['postal'], $_SESSION['title'], $_SESSION['description'], $_SESSION['hourly_cost'], $pdf, $image);
 
     $stmt->execute();
-    
+
+    //clear session variables for the next application if same users has multiple driveways to apply for
+    unset($_SESSION['address']);
+    unset($_SESSION['postal']);
+    unset($_SESSION['title']);
+    unset($_SESSION['description']);
+    unset($_SESSION['hourly_cost']);
+
+    header("Location: my_listings.php");
+
+    }
 
 
 }
@@ -85,16 +94,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <?php include "navbar.php"; ?>
 
+ <div class="flex items-center justify-center min-h-screen bg-gray-100">
+   
+    <div class="w-full max-w-lg bg-white p-8 border border-gray-200 rounded-xl">
+        
+    <div class="text-2xl font-bold text-center text-black mb-8">Application - Ownership Docs</div>
+
+
     <form method="post" enctype="multipart/form-data">
-        <label>Image (PNG for testing)</label><br>
-        <input type="file" name="image" accept=".png" required><br><br>
+        <label class="block text-xs text-gray-500 uppercase mb-1">Image (PNG for testing)</label><br>
+        <input type="file" name="image" class="mb-4 w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md"  accept=".png" required><br><br>
 
-        <label>Proof of Ownership (PDF for testing)</label><br>
-        <input type="file" name="ownership" accept=".pdf" required><br><br>
+        <label class="block text-xs text-gray-500 uppercase mb-1">Proof of Ownership (PDF for testing)</label><br>
+        <input type="file" name="ownership" class="mb-4 w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md" accept=".pdf" required><br><br>
 
-        <a href="apply_1.php">Redo Part 1</a>
-        <button type="submit">Submit Application</button>
+        <div class="flex justify-between">
+        <a href="apply_1.php" class="bg-slate-600 hover:bg-rose-700 text-white font-bold py-2 px-4 rounded">
+            Redo Part 1
+        </a>
+
+        <button type="submit" class="bg-slate-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            Submit Application
+        </button>
+        </div>
     </form>
+</div>
+</div>
 
 
 </body>
