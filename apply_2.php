@@ -15,7 +15,7 @@ if (!isset($_SESSION['user_id'])) {
 
 //if user hasn't done step 1 yet
 if (!isset($_SESSION['address'])) {
-    header("Location: apply_step1.php");
+    header("Location: apply_1.php");
     exit();
 }
 
@@ -37,8 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     else {
 
-        $image = $_SESSION["user_id"] . ".png";
-        $pdf = $_SESSION["user_id"] . ".pdf";
+    //literally impossible to generate a duplicate file name with both rand and uniqid, but will also add user id to differenciate. 
+        $image = $_SESSION["user_id"]. rand(1,9) . uniqid() . ".png";
+        $pdf = $_SESSION["user_id"] . rand(1,9) . uniqid() . ".pdf";
 
 
         $image_path = "driveway_pics/". $image;
