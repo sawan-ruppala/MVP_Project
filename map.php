@@ -5,20 +5,16 @@ include "db.php";
 include "coordinate.php";
 
 //default map
-$lat = 49.2827; 
-$long = -123.1207; 
+$lat = 49.2827;
+$long = -123.1207;
 
 //retrieves the coordinates for searchbar
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $searchbar = $_POST["searchbar"] ?? '';
+    $searchbar = $_POST["searchbar"] ?? 'Vancouver, BC';
 
     //gets array of coordinates from get_coordinates function
     [$long, $lat] = get_coordinates($searchbar);
 
-    //echos for testing purposes
-    echo "Coordinates for searchbar '$searchbar':<br>";
-    echo "Longitude: $long<br>";
-    echo "Latitude: $lat<br>";
 }
 
 
@@ -56,41 +52,44 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-<!--  Includes Navbar   -->
-    <?php include "navbar.php";?>
- 
-    
-    //<!-- Searchbar for typing address to focus on specific area -->
-
-    <form method="POST" action="map.php">
-        <label for="searchbar">Searchbar:</label>
-        <input type="text" id="searchbar" name="searchbar">
-
-        <button type="submit">Submit</button>
-    </form>
+    <!--  Includes Navbar   -->
+    <?php include "navbar.php"; ?>
 
 
-<!--  LeafletJS Map Part   -->
+    <!-- Searchbar for typing address to focus on specific area -->
+    <div class="min-h-screen bg-gray-100 px-6 py-8 mb-4">
 
-    <div class="flex items-center justify-center h-screen bg-gray-100">
-        <div id="map" class="w-full max-w-7xl h-3/4"></div>
+        <form method="POST" class="flex gap-2">
+
+            <input type="text" id="searchbar" name="searchbar" placeholder="Type an Address"
+                class="border border-gray-300 px-4 py-3 w-1/5">
+
+            <button type="submit"
+                class="bg-slate-600 text-white font-bold py-2 px-4 rounded w-1/5">Submit</button>
+
+        </form>
+
+
+        <!--  LeafletJS Map Part   -->
+
+        <div class="flex items-center justify-center h-screen bg-gray-100">
+            <div id="map" class="w-full max-w-7xl h-3/4"></div>
+        </div>
+        
+        <script>
+
+            // Initiates the map with the focused point entered by user
+            //default coordinates are set to Vancouver BC as shown in coorddinates.php
+            var map = L.map('map').setView([<?php echo $lat; ?>, <?php echo $long; ?>], 18);
+
+            //adds tile layer of default OpenStreetMap as the tile layer. 
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+
+        </script>
+
     </div>
-
-    <!--  Script to add Map   -->
-
-    <script>
-
-        // Initiates the map with the focused point entered by user
-        //default coordinates are set to Vancouver BC as shown in coorddinates.php
-        var map = L.map('map').setView([<?php echo $lat; ?>, <?php echo $long; ?>], 18);
-
-        //adds tile layer of default OpenStreetMap as the tile layer. 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
-
-
-    </script>
-
 </body>
