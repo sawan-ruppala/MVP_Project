@@ -4,6 +4,10 @@ include "db.php";
 
 include "coordinate.php";
 
+//default map
+$lat = 49.2827; 
+$long = -123.1207; 
+
 //retrieves the coordinates for searchbar
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $searchbar = $_POST["searchbar"] ?? '';
