@@ -8,16 +8,21 @@ include "coordinate.php";
 $lat = 49.2827;
 $long = -123.1207;
 
-//retrieves the coordinates for searchbar
+
+//testing array data
+$cars = array(
+    array("id" => 1, "Title" => "Ford",       "lat" => 49.2827,  "long" => -123.1207, "cost" => 15000),
+    array("id" => 2, "Title" => "BMW",        "lat" => 49.28255, "long" => -123.12034, "cost" => 30000),
+    array("id" => 3, "Title" => "Saab",       "lat" => 49.2853,  "long" => -123.12022, "cost" => 25000),
+    array("id" => 4, "Title" => "Land Rover", "lat" => 49.9632,  "long" => -123.677,  "cost" => 40000),
+);
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    //additional support to check if searchbar empty
     $searchbar = $_POST["searchbar"] ?? 'Vancouver, BC';
-
-    //gets array of coordinates from get_coordinates function
     [$long, $lat] = get_coordinates($searchbar);
-
 }
-
-
 ?>
 
 
@@ -57,15 +62,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     <!-- Searchbar for typing address to focus on specific area -->
-    <div class="min-h-screen bg-gray-100 px-6 py-8 mb-4">
+    <div class="min-h-screen bg-gray-100 px-6 py-8">
 
-        <form method="POST" class="flex gap-2">
+        <form method="POST" class="flex gap-2 mb-2">
 
             <input type="text" id="searchbar" name="searchbar" placeholder="Type an Address"
                 class="border border-gray-300 px-4 py-3 w-1/5">
 
-            <button type="submit"
-                class="bg-slate-600 text-white font-bold py-2 px-4 rounded w-1/5">Submit</button>
+            <button type="submit" class="bg-slate-600 text-white font-bold py-2 px-4 rounded w-1/5">Submit</button>
 
         </form>
 
@@ -73,22 +77,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <!--  LeafletJS Map Part   -->
 
         <div class="flex items-center justify-center h-screen bg-gray-100">
-            <div id="map" class="w-full max-w-7xl h-3/4"></div>
+            <div id="map" class="w-full max-w-7xl h-[600px]"></div>
         </div>
-        
-        <script>
 
-            // Initiates the map with the focused point entered by user
-            //default coordinates are set to Vancouver BC as shown in coorddinates.php
+        <script>
             var map = L.map('map').setView([<?php echo $lat; ?>, <?php echo $long; ?>], 18);
 
-            //adds tile layer of default OpenStreetMap as the tile layer. 
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
+            <?php foreach ($cars as $car): ?>
 
+                // variables from PHP to Javascript
+                var long = <?php echo $car['long']; ?>;
+                var lat = <?php echo $car['lat']; ?>;
+                var title = "<?php echo $car['Title']; ?>";
+                var cost = "<?php echo $car['cost']; ?>";
+
+                var marker = L.marker([lat, long]).addTo(map);
+
+                //displays title and cost, will have to do form later. 
+                marker.bindPopup(title + "<br>" + cost + "<br>");
+
+            <?php endforeach; ?>
         </script>
 
     </div>
