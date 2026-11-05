@@ -101,13 +101,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 var form = 
                 '<form action="welcome.php" method="post">' +
-                '<input type="hidden" name="name" value="1"><br>' +
-                '<input type="submit">' +
+                '<input type="hidden" name="name" value="<?php echo $car['id']; ?>"><br>' +
+                '<input class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Book Now">' +
                 '</form>';
 
 
                 //displays title and cost, will have to do form later. 
-                marker.bindPopup(title + "<br>" + cost + "<br>" + form);
+                marker.bindPopup( "<b>" + title + "</b>" + "<br>" + cost + "<br>" + form);
 
             <?php endforeach; ?>
         </script>
