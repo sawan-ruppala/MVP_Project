@@ -99,8 +99,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 var marker = L.marker([lat, long]).addTo(map);
 
+                var form = 
+                '<form action="welcome.php" method="post">' +
+                '<input type="hidden" name="name" value="1"><br>' +
+                '<input type="submit">' +
+                '</form>';
+
+
                 //displays title and cost, will have to do form later. 
-                marker.bindPopup(title + "<br>" + cost + "<br>");
+                marker.bindPopup(title + "<br>" + cost + "<br>" + form);
 
             <?php endforeach; ?>
         </script>
