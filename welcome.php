@@ -7,14 +7,11 @@ if (!isset($_POST["name"])) {
     exit();
 }
 
-
-echo $_POST["name"];
-
-
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,24 +24,82 @@ echo $_POST["name"];
 <body>
 
 
-<?php include "navbar.php"; ?>
+    <?php include "navbar.php"; ?>
 
-<div class="min-h-screen bg-gray-100 py-10 px-4">
-    <div class="max-w-4xl justify-center mx-auto">
+    <div class="min-h-screen bg-gray-100 py-10 px-4">
+        <div class="max-w-4xl justify-center mx-auto">
 
-        <a class="text-sm text-gray-500 hover:text-black" href="map.php">← Back to Map.PHP</a>
+            <a class="text-sm text-gray-500 hover:text-black" href="map.php">← Back to Map.PHP</a>
 
-        <div class="mt-4 mb-6">
-            <div class="text-xs text-gray-500 uppercase"><?php echo $_POST["name"]; ?></div>
-            <div class="text-2xl font-bold text-black mt-2 pt-2">Book Driveway</div>
-            <div class="text-sm text-gray-500">Sawan Street</div>
+            <div class="mt-4 mb-6">
+                <div class="text-xs text-gray-500 uppercase">Driveway ID: <?php echo $_POST["name"]; ?></div>
+                <div class="text-2xl font-bold text-black mt-2 pt-2">Book Driveway</div>
+                <div class="text-sm text-gray-500">Sawan Street</div>
+            </div>
+
+
+            <div class="flex justify-center gap-6">
+
+
+            <div class="bg-white border border-gray-500 p-6 w-3/5">
+                <form accept="" method="POST" class="space-y-4">
+
+
+                    <div class="font-bold">Enter Date & Time</div>
+                    
+                    <div class="flex flex-col space-y-4">
+                        <label class="">Select Date</label>
+                        <input type="date" name="book_date" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500"
+                            required>
+
+                        <label class="mt-4">Select Start Time</label>
+                        <input type="time" name="book_time" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500"
+                            required>
+
+                        <label class="mt-4">Select End Time</label>
+                        <input type="time" name="book_end_time"
+                            class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500 mb-4" required>
+
+
+                            <br>
+                        <div class="mt-4 font-bold">Vehicle Details</div>
+
+                        <label class="mt-4">Enter Your Car Plate</label>
+                        <input type="text" name="vehicle_info"
+                            class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500" required>
+
+                    </div>
+
+
+                    <br>
+
+                    <button type="submit"
+                        class="w-1/2 bg-black text-white px-2 py-2 hover:bg-slate-600 hover:text-white border border-black">
+                        Book Now
+                        </button>
+
+                </form>
+
+            </div>
+
+            
+                <div class="bg-white border border-gray-500 p-6 w-2/5 h-1/4 space-y-4">
+
+                <div class="font-bold">Driveway Information</div>
+                
+                <div class="text-sm text-black">Driveway ID: <?php echo $_POST["name"]; ?></div>
+                <div class="text-sm text-black">Postal Code: <?php echo "Postal Code" ?></div>
+                <div class="text-sm text-black">Hourly Rate: <?php echo "Hourly Rate" ?></div>
+
+
+                </div>
+
         </div>
 
 
 
-
     </div>
-</div>
 
 </body>
+
 </html>
