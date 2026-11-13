@@ -9,14 +9,23 @@ include "coordinate.php";
 $lat = 49.2827;
 $long = -123.1207;
 
+//Selects all the driveways
+$data = $conn->query("SELECT * FROM driveways");
 
-//testing array data
-$cars = array(
-    array("id" => 1, "Title" => "Ford",       "lat" => 49.2827,  "long" => -123.1207, "cost" => 15000),
-    array("id" => 2, "Title" => "BMW",        "lat" => 49.28255, "long" => -123.12034, "cost" => 30000),
-    array("id" => 3, "Title" => "Saab",       "lat" => 49.2853,  "long" => -123.12022, "cost" => 25000),
-    array("id" => 4, "Title" => "Land Rover", "lat" => 49.9632,  "long" => -123.677,  "cost" => 40000),
-);
+//public array for all driveways within this page
+$locations = [];
+
+
+//checks if results came
+if ($data) {
+
+//loads each driveway into one big associative array
+    while ($row = $data->fetch_assoc()) {
+
+    //stores it all.
+        $locations[] = $row;
+    }
+}
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -89,25 +98,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
-            <?php foreach ($cars as $car): ?>
+            //saved markers as an array, for some reason, you have to use an array to store them all
+            var markers = [];
 
-                // variables from PHP to Javascript
-                var long = <?php echo $car['long']; ?>;
-                var lat = <?php echo $car['lat']; ?>;
-                var title = "<?php echo $car['Title']; ?>";
-                var cost = "<?php echo $car['cost']; ?>";
+            //goes through each row and adds them individually
+            <?php foreach ($locations as $location): ?>
+
+                //had to echo location as an int to be able to use in booking.php when time to book. 
+
+                var long = <?php echo $location['long']; ?>;
+                var lat = <?php echo $location['lat']; ?>;
+                var title = <?php echo json_encode(htmlspecialchars($location['title'])); ?>;
+                var cost = <?php echo json_encode('$' . $location['hourly_cost'] . '/hr'); ?>;
 
                 var marker = L.marker([lat, long]).addTo(map);
 
-                var form = 
-                '<form action="welcome.php" method="post">' +
-                '<input type="hidden" name="name" value="<?php echo $car['id']; ?>"><br>' +
-                '<input class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Book Now">' +
-                '</form>';
+                var form =
+                    '<form action="booking.php" method="post">' +
+                    '<input type="hidden" name="name" value="<?php echo (int) $location['id']; ?>">' +
+                    '<input class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Book Now">' +
+                    '</form>';
 
+                marker.bindPopup("<b>" + title + "</b><br>" + cost + "<br>" + form);
 
-                //displays title and cost, will have to do form later. 
-                marker.bindPopup( "<b>" + title + "</b>" + "<br>" + cost + "<br>" + form);
+                //pushes all markers everytime to ensure no driveways are lost.
+                markers.push(marker);
 
             <?php endforeach; ?>
         </script>
