@@ -1,11 +1,37 @@
 <?php
 
 session_start();
+include "db.php";
 
+//if user didnt select a driveway. 
 if (!isset($_POST["name"])) {
     header("Location: map.php");
     exit();
 }
+
+// if user didnt login
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit();
+}
+
+//i have to save this as int, crashes when i tested inseerting into booking table
+$driveway_id = (int) $_POST["name"];
+$driver_id = (int) $_SESSION["user_id"];
+
+//get the driveway info from the database
+$stmt = $conn->prepare("SELECT * FROM driveways WHERE id = ?");
+$stmt->bind_param("i", $driveway_id);
+$stmt->execute();
+$driveway = $stmt->get_result()->fetch_assoc();
+
+//if driveway diesbt exist
+if (!$driveway) {
+    header("Location: map.php");
+    exit();
+}
+
+
 
 ?>
 
@@ -34,7 +60,7 @@ if (!isset($_POST["name"])) {
             <div class="mt-4 mb-6">
                 <div class="text-xs text-gray-500 uppercase">Driveway ID: <?php echo $_POST["name"]; ?></div>
                 <div class="text-2xl font-bold text-black mt-2 pt-2">Book Driveway</div>
-                <div class="text-sm text-gray-500">Sawan Street</div>
+                <div class="text-sm text-gray-500"><?php echo $driveway["address"]; ?></div>
             </div>
 
 
@@ -84,12 +110,17 @@ if (!isset($_POST["name"])) {
 
             
                 <div class="bg-white border border-gray-500 p-6 w-2/5 h-1/4 space-y-4">
+                
+                <img class="h-48 w-96 object-contain"
+                        src="driveway_pics/<?php echo $driveway['image']; ?>"
+                        alt="Driveway photo">
+
 
                 <div class="font-bold">Driveway Information</div>
                 
-                <div class="text-sm text-black">Driveway ID: <?php echo $_POST["name"]; ?></div>
-                <div class="text-sm text-black">Postal Code: <?php echo "Postal Code" ?></div>
-                <div class="text-sm text-black">Hourly Rate: <?php echo "Hourly Rate" ?></div>
+                <div class="text-sm text-black">Driveway ID: <?php echo $driveway["id"]; ?></div>
+                <div class="text-sm text-black">Postal Code: <?php echo $driveway["postal"];?></div>
+                <div class="text-sm text-black">Hourly Rate: <?php echo "$" . number_format($driveway["hourly_cost"], 2); ?></div>
 
 
                 </div>
