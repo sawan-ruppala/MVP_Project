@@ -137,7 +137,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         </form>
 
-
+        <br>
+<a class="mt-4 pt-8 text-slate-500 hover:text-slate-700 hover:underline" href="login.php">Already a user? Click here.</a>
     </div>
 </div>
 

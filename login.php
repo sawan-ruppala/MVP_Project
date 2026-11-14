@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->bind_param("s", $email);
     $stmt->execute();
 
-    
+
     $user_info = $stmt->get_result();
 
     //returns the users info as an object
@@ -29,9 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         header("Location: map.php");
         exit();
-    }
-
-    else {
+    } else {
         $error = "Wrong email or password.";
     }
 }
@@ -42,6 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -53,44 +52,47 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
 
 
-<?php include "navbar.php"; ?>
+        <?php include "navbar.php"; ?>
 
-<div class="flex items-center justify-center min-h-screen bg-gray-100">
+    <div class="flex items-center justify-center min-h-screen bg-gray-100">
 
-    <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
-        <div class="text-2xl font-bold text-center text-black mb-1">Login</div>
-        <p class="text-sm text-center text-gray-500 mb-6">Welcome back</p>
-
-
-<?php if($error != "") { ?>
-    <p class="text-red-500 text-sm mb-4"><?php echo $error ?></p>
-<?php } ?>
-    
-        <form method="POST" class="space-y-4">
-
-            <div>
-                <label for="email" class="block text-xs text-gray-500 uppercase mb-1">Email</label>
-                <input type="email" id="email" name="email" required
-                    class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md">
-            </div>
+        <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
+            <div class="text-2xl font-bold text-center text-black mb-1">Login</div>
+            <p class="text-sm text-center text-gray-500 mb-6">Welcome back</p>
 
 
-            <div>
-                <label for="password" class="block text-xs text-gray-500 uppercase mb-1">Password</label>
-                <input type="password" id="password" name="password" required
-                    class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md">
-            </div>
+                        <?php if ($error != "") { ?>
+                <p class="text-red-500 text-sm mb-4"><?php echo $error ?></p>
+                        <?php } ?>
+
+            <form method="POST" class="space-y-4">
+
+                <div>
+                    <label for="email" class="block text-xs text-gray-500 uppercase mb-1">Email</label>
+                    <input type="email" id="email" name="email" required
+                        class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md">
+                </div>
 
 
-            <button type="submit"
-                class="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800">
-                Login
-            </button>
+                <div>
+                    <label for="password" class="block text-xs text-gray-500 uppercase mb-1">Password</label>
+                    <input type="password" id="password" name="password" required
+                        class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md">
+                </div>
 
-        </form>
 
+                <button type="submit" class="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800">
+                    Login
+                </button>
+
+            </form>
+            
+            <br>
+            <a class="text-slate-500 hover:text-slate-700 hover:underline" href="register.php">Don't have an account?
+                Click here.</a>
+
+        </div>
     </div>
-</div>
 </body>
 
 </html>
