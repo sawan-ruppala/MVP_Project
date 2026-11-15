@@ -10,22 +10,10 @@ $lat = 49.2827;
 $long = -123.1207;
 
 //Selects all the driveways
-$data = $conn->query("SELECT * FROM driveways");
-
-//public array for all driveways within this page
-$locations = [];
-
-
-//checks if results came
-if ($data) {
-
-//loads each driveway into one big associative array
-    while ($row = $data->fetch_assoc()) {
-
-    //stores it all.
-        $locations[] = $row;
-    }
-}
+//get the driveway info from the database
+$stmt = $conn->prepare("SELECT * FROM driveways");
+$stmt->execute();
+$driveway = $stmt->get_result();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -33,6 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $searchbar = $_POST["searchbar"] ?? 'Vancouver, BC';
     [$long, $lat] = get_coordinates($searchbar);
 }
+
 ?>
 
 
@@ -102,20 +91,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             var markers = [];
 
             //goes through each row and adds them individually
-            <?php foreach ($locations as $location): ?>
+            <?php while ($driveways = $driveway->fetch_assoc()): ?>
 
                 //had to echo location as an int to be able to use in booking.php when time to book. 
 
-                var long = <?php echo $location['long']; ?>;
-                var lat = <?php echo $location['lat']; ?>;
-                var title = <?php echo json_encode(htmlspecialchars($location['title'])); ?>;
-                var cost = <?php echo json_encode('$' . $location['hourly_cost'] . '/hr'); ?>;
+                var long = <?php echo $driveways['long']; ?>;
+                var lat = <?php echo $driveways['lat']; ?>;
+                var title = <?php echo json_encode(htmlspecialchars($driveways['title'])); ?>;
+                var cost = <?php echo json_encode('$' . $driveways['hourly_cost'] . '/hr'); ?>;
 
                 var marker = L.marker([lat, long]).addTo(map);
 
                 var form =
                     '<form action="booking.php" method="post">' +
-                    '<input type="hidden" name="name" value="<?php echo (int) $location['id']; ?>">' +
+                    '<input type="hidden" name="name" value="<?php echo (int) $driveways['id']; ?>">' +
                     '<input class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Book Now">' +
                     '</form>';
 
@@ -124,7 +113,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 //pushes all markers everytime to ensure no driveways are lost.
                 markers.push(marker);
 
-            <?php endforeach; ?>
+             <?php endwhile; ?>
+
         </script>
 
     </div>
