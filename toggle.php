@@ -8,7 +8,7 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $id = (int)($_POST["id"]);
     $status = $_POST["status"];
 

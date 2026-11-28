@@ -31,6 +31,29 @@ if (!$driveway) {
     exit();
 }
 
+if ($driveway['status'] = "closed") {
+    echo "Driveway is closed";
+    header("Location: map.php");
+    exit();
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+$book_date   = $_POST["book_date"];
+$book_time   = $_POST["book_time"];
+$hours       = (int) ($_POST["book_end_time"]);
+$plate       = trim($_POST["vehicle_info"]);
+
+if ($driveway_id <= 0 || $hours < 1 || $hours > 8 || $plate === "" || $book_date === "" || $book_time === "") {
+    echo "Invalid booking details.";
+    die();
+}
+
+#https://www.php.net/manual/en/datetime.modify.php
+$start = new DateTime("$book_date $book_time");
+
+
+}
 
 
 ?>
