@@ -11,7 +11,7 @@ $long = -123.1207;
 
 //Selects all the driveways
 //get the driveway info from the database
-$stmt = $conn->prepare("SELECT * FROM driveways WHERE owner_id != ?");
+$stmt = $conn->prepare("SELECT * FROM driveways WHERE owner_id != ? AND status = 'open'");
 $stmt->bind_param("i", $_SESSION["user_id"]);
 $stmt->execute();
 $driveway = $stmt->get_result();

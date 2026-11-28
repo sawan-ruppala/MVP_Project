@@ -64,11 +64,41 @@ $driveway = $stmt->get_result()
 
 
 
-                                    <td class="border  px-4 py-2 text-center">
+                                    <td class="border justify-between space-y-4  px-4 py-2 text-center">
                                         <form method="POST" action="edit.php">
 
                                           <input class="bg-green-500 md-4 pd-4 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Edit">
                                         </form>
+
+                                        <?php if ($driveways["status"] === "open"): ?>
+                                
+                                            <form method="POST" action="toggle.php">
+                                   
+                                            <input type="hidden" name="id" value="<?php echo (int) $driveways["id"]; ?>">
+                                  
+                                   
+                                            <input type="hidden" name="status" value="closed">
+                                  
+                                    
+                                            <input class="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded"
+                                        type="submit" value="Set Closed">
+                                         </form>
+                           
+                                    <?php endif; ?>
+
+                            <?php if ($driveways["status"] === "closed"): ?>
+                                 <form method="POST" action="toggle.php">
+
+                                <input type="hidden" name="id" value="<?php echo (int) $driveways["id"]; ?>">
+
+                                <input type="hidden" name="status" value="open">
+
+                                <input class="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded"
+                                        type="submit" value="Set Open">
+                                </form>
+                                
+                            <?php endif; ?>
+
 
                                         <form method="POST" action="delete.php">
 

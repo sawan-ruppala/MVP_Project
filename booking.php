@@ -84,14 +84,14 @@ if (!$driveway) {
 
                         <label class="mt-4">Select Driveway Duration</label>
                             <select name="book_end_time" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500 mb-4" required>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                                <option value="6">6</option>
-                                <option value="7">7</option>
-                                <option value="8">8</option>
+                                <option value="1">1 hr</option>
+                                <option value="2">2 hrs</option>
+                                <option value="3">3 hrs</option>
+                                <option value="4">4 hrs</option>
+                                <option value="5">5 hrs</option>
+                                <option value="6">6 hrs</option>
+                                <option value="7">7 hrs</option>
+                                <option value="8">8 hrs</option>
                             </select>
 
 
