@@ -82,9 +82,17 @@ if (!$driveway) {
                         <input type="time" name="book_time" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500"
                             required>
 
-                        <label class="mt-4">Select End Time</label>
-                        <input type="time" name="book_end_time"
-                            class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500 mb-4" required>
+                        <label class="mt-4">Select Driveway Duration</label>
+                            <select name="book_end_time" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500 mb-4" required>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                            </select>
 
 
                             <br>
