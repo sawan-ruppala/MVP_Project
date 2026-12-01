@@ -43,6 +43,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book_date"])) {
     $plate     = trim($_POST["vehicle_info"] ?? "");
 
     
+    //additional validation, got a ton of crashes 
+    if ($hours < 1 || $hours > 8 || $plate === "" || $book_date === "" || $book_time === "") {
+        die("Invalid booking details.");
+    }
 
     //https://www.php.net/manual/en/function.date-create.php
     //https://www.w3schools.com/php/func_date_date_create.asp
@@ -74,6 +78,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book_date"])) {
         echo "Driveway alr booked w time range";
         die();
     }
+
+    // insert the booking
+    $stmt = $conn->prepare(
+        "INSERT INTO booking (driveway_id, driver_id, plate, start_time, end_time, hourly_rate, total_cost)
+         VALUES (?, ?, ?, ?, ?, ?, ?)"
+    );
+    $stmt->bind_param("iisssdd", $driveway_id, $driver_id, $plate, $start_time, $end_time, $hourly_rate, $total_cost);
+    $stmt->execute();
 
 
 
