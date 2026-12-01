@@ -1,63 +1,87 @@
 <?php
 
+//for html code down below
+//https://www.php.net/manual/en/function.number-format.php
+
 session_start();
 include "db.php";
 
-//if user didnt select a driveway. 
-if (!isset($_POST["name"])) {
-    header("Location: map.php");
-    exit();
-}
-
-// if user didnt login
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit();
 }
 
-//i have to save this as int, crashes when i tested inseerting into booking table
-$driveway_id = (int) $_POST["name"];
-$driver_id = (int) $_SESSION["user_id"];
+if (!isset($_POST["name"])) {
+    header("Location: map.php");
+    exit();
+}
 
-//get the driveway info from the database
+//gets info from map.php, and user_id
+$driveway_id = (int) $_POST["name"];
+$driver_id   = (int) $_SESSION["user_id"];
+
+//selects all info
 $stmt = $conn->prepare("SELECT * FROM driveways WHERE id = ?");
 $stmt->bind_param("i", $driveway_id);
 $stmt->execute();
 $driveway = $stmt->get_result()->fetch_assoc();
 
-//if driveway diesbt exist
-if (!$driveway) {
+// check if the driveway exists and is open
+if (!$driveway || $driveway["status"] !== "open") {
     header("Location: map.php");
     exit();
 }
 
-if ($driveway['status'] = "closed") {
-    echo "Driveway is closed";
-    header("Location: map.php");
+// handle the booking only when the form fields were sent
+//added isset book_date because it weirdly handles crashes
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book_date"])) {
+
+//added the ?? to avoid crashes
+    $book_date = $_POST["book_date"];
+    $book_time = $_POST["book_time"];
+    $hours     = (int) ($_POST["book_end_time"] ?? 0);
+    $plate     = trim($_POST["vehicle_info"] ?? "");
+
+    
+
+    //https://www.php.net/manual/en/function.date-create.php
+    //https://www.w3schools.com/php/func_date_date_create.asp
+    $start = date_create("$book_date $book_time");
+    $end   = date_create("$book_date $book_time");
+
+    //https://www.w3schools.com/php/func_date_modify.asp
+    //adds the hours to end time, so if you book 2 hours, it adds 2 hours to the end time
+    date_modify($end, "+$hours hours");
+
+    //https://www.php.net/manual/en/datetime.format.php
+    $start_time = date_format($start, "Y-m-d H:i:s");
+    $end_time   = date_format($end, "Y-m-d H:i:s");
+
+    $hourly_rate = (float) $driveway["hourly_cost"];
+    $total_cost  = $hourly_rate * $hours;
+
+    // check for overlapping bookings on this driveway
+    $stmt = $conn->prepare(
+        "SELECT id FROM booking
+         WHERE driveway_id = ?
+           AND start_time < ?
+           AND end_time > ?"
+    );
+    $stmt->bind_param("iss", $driveway_id, $end_time, $start_time);
+    $stmt->execute();
+
+    if ($stmt->get_result()->num_rows > 0) {
+        echo "Driveway alr booked w time range";
+        die();
+    }
+
+
+
+    header("Location: my_bookings.php");
     exit();
 }
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-$book_date   = $_POST["book_date"];
-$book_time   = $_POST["book_time"];
-$hours       = (int) ($_POST["book_end_time"]);
-$plate       = trim($_POST["vehicle_info"]);
-
-if ($driveway_id <= 0 || $hours < 1 || $hours > 8 || $plate === "" || $book_date === "" || $book_time === "") {
-    echo "Invalid booking details.";
-    die();
-}
-
-#https://www.php.net/manual/en/datetime.modify.php
-$start = new DateTime("$book_date $book_time");
-
-
-}
-
 
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -81,7 +105,7 @@ $start = new DateTime("$book_date $book_time");
             <a class="text-sm text-gray-500 hover:text-black" href="map.php">← Back to Map.PHP</a>
 
             <div class="mt-4 mb-6">
-                <div class="text-xs text-gray-500 uppercase">Driveway ID: <?php echo $_POST["name"]; ?></div>
+                <div class="text-xs text-gray-500 uppercase">Driveway ID: <?php echo $driveway_id; ?></div>
                 <div class="text-2xl font-bold text-black mt-2 pt-2">Book Driveway</div>
                 <div class="text-sm text-gray-500"><?php echo $driveway["address"]; ?></div>
             </div>
@@ -91,7 +115,8 @@ $start = new DateTime("$book_date $book_time");
 
 
             <div class="bg-white border border-gray-500 p-6 w-3/5">
-                <form accept="" method="POST" class="space-y-4">
+                <form method="POST" class="space-y-4">
+                    <input type="hidden" name="name" value="<?php echo $driveway_id; ?>">
 
 
                     <div class="font-bold">Enter Date & Time</div>
@@ -143,14 +168,14 @@ $start = new DateTime("$book_date $book_time");
                 <div class="bg-white border border-gray-500 p-6 w-2/5 h-1/4 space-y-4">
                 
                 <img class="h-48 w-96 object-contain"
-                        src="driveway_pics/<?php echo $driveway['image']; ?>"
+                        src="driveway_pics/<?php echo htmlspecialchars($driveway['image']); ?>"
                         alt="Driveway photo">
 
 
                 <div class="font-bold">Driveway Information</div>
                 
                 <div class="text-sm text-black">Driveway ID: <?php echo $driveway["id"]; ?></div>
-                <div class="text-sm text-black">Postal Code: <?php echo $driveway["postal"];?></div>
+                <div class="text-sm text-black">Postal Code: <?php echo $driveway["postal"]; ?></div>
                 <div class="text-sm text-black">Hourly Rate: <?php echo "$" . number_format($driveway["hourly_cost"], 2); ?></div>
 
 
