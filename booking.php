@@ -6,6 +6,8 @@
 session_start();
 include "db.php";
 
+$error = "";
+
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit();
@@ -18,7 +20,7 @@ if (!isset($_POST["name"])) {
 
 //gets info from map.php, and user_id
 $driveway_id = (int) $_POST["name"];
-$driver_id   = (int) $_SESSION["user_id"];
+$driver_id = (int) $_SESSION["user_id"];
 
 //selects all info
 $stmt = $conn->prepare("SELECT * FROM driveways WHERE id = ?");
@@ -28,72 +30,74 @@ $driveway = $stmt->get_result()->fetch_assoc();
 
 // check if the driveway exists and is open
 if (!$driveway || $driveway["status"] !== "open") {
-    header("Location: map.php");
-    exit();
+    $error = "driveway not available.";
 }
 
 // handle the booking only when the form fields were sent
 //added isset book_date because it weirdly handles crashes
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book_date"])) {
+if ($error === "" && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book_date"])) {
 
-//added the ?? to avoid crashes
+    //added the ?? to avoid crashes
     $book_date = $_POST["book_date"];
-    $book_time = $_POST["book_time"];
-    $hours     = (int) ($_POST["book_end_time"] ?? 0);
-    $plate     = trim($_POST["vehicle_info"] ?? "");
+    $book_time = $_POST["book_time"] ?? "";
+    $hours = (int) ($_POST["book_end_time"] ?? 0);
+    $plate = trim($_POST["vehicle_info"] ?? "");
 
-    
-    //additional validation, got a ton of crashes 
+
+    //additional validation, got a ton of crashes
     if ($hours < 1 || $hours > 8 || $plate === "" || $book_date === "" || $book_time === "") {
-        die("Invalid booking details.");
+        $error = "Invalid booking details.";
     }
 
-    //https://www.php.net/manual/en/function.date-create.php
-    //https://www.w3schools.com/php/func_date_date_create.asp
-    $start = date_create("$book_date $book_time");
-    $end   = date_create("$book_date $book_time");
+    if ($error === "") {
+        //https://www.php.net/manual/en/function.date-create.php
+        //https://www.w3schools.com/php/func_date_date_create.asp
+        $start = date_create("$book_date $book_time");
+        $end = date_create("$book_date $book_time");
 
-    //https://www.w3schools.com/php/func_date_modify.asp
-    //adds the hours to end time, so if you book 2 hours, it adds 2 hours to the end time
-    date_modify($end, "+$hours hours");
+        //https://www.w3schools.com/php/func_date_modify.asp
+        //adds the hours to end time, so if you book 2 hours, it adds 2 hours to the end time
+        date_modify($end, "+$hours hours");
 
-    //https://www.php.net/manual/en/datetime.format.php
-    $start_time = date_format($start, "Y-m-d H:i:s");
-    $end_time   = date_format($end, "Y-m-d H:i:s");
+        //https://www.php.net/manual/en/datetime.format.php
+        $start_time = date_format($start, "Y-m-d H:i:s");
+        $end_time = date_format($end, "Y-m-d H:i:s");
 
-    $hourly_rate = (float) $driveway["hourly_cost"];
-    $total_cost  = $hourly_rate * $hours;
+        $hourly_rate = (float) $driveway["hourly_cost"];
+        $total_cost = $hourly_rate * $hours;
 
-    // check for overlapping bookings on this driveway
-    $stmt = $conn->prepare(
-        "SELECT id FROM booking
-         WHERE driveway_id = ?
-           AND start_time < ?
-           AND end_time > ?"
-    );
-    $stmt->bind_param("iss", $driveway_id, $end_time, $start_time);
-    $stmt->execute();
+        // check for overlapping bookings on this driveway
+        $stmt = $conn->prepare(
+            "SELECT id FROM booking
+             WHERE driveway_id = ?
+               AND start_time < ?
+               AND end_time > ?"
+        );
+        $stmt->bind_param("iss", $driveway_id, $end_time, $start_time);
+        $stmt->execute();
+        $overlap= $stmt->get_result()->num_rows;
 
-    if ($stmt->get_result()->num_rows > 0) {
-        echo "Driveway alr booked w time range";
-        die();
+        if ($overlap > 0) {
+            $error = "Driveway already booked for the selected time range.";
+        }
     }
 
-    // insert the booking
-    $stmt = $conn->prepare(
-        "INSERT INTO booking (driveway_id, driver_id, plate, start_time, end_time, hourly_rate, total_cost)
-         VALUES (?, ?, ?, ?, ?, ?, ?)"
-    );
-    $stmt->bind_param("iisssdd", $driveway_id, $driver_id, $plate, $start_time, $end_time, $hourly_rate, $total_cost);
-    $stmt->execute();
+    if ($error === "") {
+        // insert the booking
+        $stmt = $conn->prepare(
+            "INSERT INTO booking (driveway_id, driver_id, plate, start_time, end_time, hourly_rate, total_cost)
+             VALUES (?, ?, ?, ?, ?, ?, ?)"
+        );
+        $stmt->bind_param("iisssdd", $driveway_id, $driver_id, $plate, $start_time, $end_time, $hourly_rate, $total_cost);
+        $stmt->execute();
 
-
-
-    header("Location: my_bookings.php");
-    exit();
+        header("Location: my_bookings.php");
+        exit();
+    }
 }
 
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -126,24 +130,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book_date"])) {
             <div class="flex justify-center gap-6">
 
 
-            <div class="bg-white border border-gray-500 p-6 w-3/5">
-                <form method="POST" class="space-y-4">
-                    <input type="hidden" name="name" value="<?php echo $driveway_id; ?>">
+                <div class="bg-white border border-gray-500 p-6 w-3/5">
+                    <form method="POST" class="space-y-4">
+                        <input type="hidden" name="name" value="<?php echo $driveway_id; ?>">
 
 
-                    <div class="font-bold">Enter Date & Time</div>
-                    
-                    <div class="flex flex-col space-y-4">
-                        <label class="">Select Date</label>
-                        <input type="date" name="book_date" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500"
-                            required>
+                        <div class="font-bold">Enter Date & Time</div>
 
-                        <label class="mt-4">Select Start Time</label>
-                        <input type="time" name="book_time" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500"
-                            required>
+                        <div class="flex flex-col space-y-4">
+                            <label>Select Date</label>
+                            <input type="date" name="book_date" id="book_date" min="<?php echo $now ?>"
+                                class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500" required>
 
-                        <label class="mt-4">Select Driveway Duration</label>
-                            <select name="book_end_time" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500 mb-4" required>
+                            <label class="mt-4">Select Start Time</label>
+                            <input type="time" name="book_time" id="book_time"
+                                class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500" required>
+
+                            <label class="mt-4">Select Driveway Duration</label>
+                            <select name="book_end_time" class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500 mb-4"
+                                required>
                                 <option value="1">1 hr</option>
                                 <option value="2">2 hrs</option>
                                 <option value="3">3 hrs</option>
@@ -156,48 +161,48 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book_date"])) {
 
 
                             <br>
-                        <div class="mt-4 font-bold">Vehicle Details</div>
+                            <div class="mt-4 font-bold">Vehicle Details</div>
 
-                        <label class="mt-4">Enter Your Car Plate</label>
-                        <input type="text" name="vehicle_info"
-                            class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500" required>
+                            <label class="mt-4">Enter Your Car Plate</label>
+                            <input type="text" name="vehicle_info"
+                                class="w-1/2 px-2 py-2 bg-gray-100 border border-gray-500" required>
 
-                    </div>
+                        </div>
 
 
-                    <br>
+                        <br>
 
-                    <button type="submit"
-                        class="w-1/2 bg-black text-white px-2 py-2 hover:bg-slate-600 hover:text-white border border-black">
-                        Book Now
+                        <button type="submit"
+                            class="w-1/2 bg-black text-white px-2 py-2 hover:bg-slate-600 hover:text-white border border-black">
+                            Book Now
                         </button>
 
-                </form>
+                    </form>
 
-            </div>
+                </div>
 
-            
+
                 <div class="bg-white border border-gray-500 p-6 w-2/5 h-1/4 space-y-4">
-                
-                <img class="h-48 w-96 object-contain"
-                        src="driveway_pics/<?php echo htmlspecialchars($driveway['image']); ?>"
-                        alt="Driveway photo">
+
+                    <img class="h-48 w-96 object-contain"
+                        src="driveway_pics/<?php echo htmlspecialchars($driveway['image']); ?>" alt="Driveway photo">
 
 
-                <div class="font-bold">Driveway Information</div>
-                
-                <div class="text-sm text-black">Driveway ID: <?php echo $driveway["id"]; ?></div>
-                <div class="text-sm text-black">Postal Code: <?php echo $driveway["postal"]; ?></div>
-                <div class="text-sm text-black">Hourly Rate: <?php echo "$" . number_format($driveway["hourly_cost"], 2); ?></div>
+                    <div class="font-bold">Driveway Information</div>
+
+                    <div class="text-sm text-black">Driveway ID: <?php echo $driveway["id"]; ?></div>
+                    <div class="text-sm text-black">Postal Code: <?php echo $driveway["postal"]; ?></div>
+                    <div class="text-sm text-black">Hourly Rate:
+                        <?php echo "$" . number_format($driveway["hourly_cost"], 2); ?></div>
 
 
                 </div>
 
+            </div>
+
+
+
         </div>
-
-
-
-    </div>
 
 </body>
 
