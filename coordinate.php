@@ -71,13 +71,6 @@ function appconvert($address, $postalcode)
     $long = $place["geometry"]["coordinates"][0];
     $lat = $place["geometry"]["coordinates"][1];
 
-    //if the coordinates return bad values, then defaults to Vancouver coordinates
-    if ($long === null || $lat === null) {
-        $long = -123;
-        $lat = 49;
-
-    }
-
     //returns the coordinates as an array to be used in map.php
     return [$long, $lat];
 }
