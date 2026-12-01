@@ -35,7 +35,7 @@ if (!$driveway || $driveway["status"] !== "open") {
 
 // handle the booking only when the form fields were sent
 //added isset book_date because it weirdly handles crashes
-if ($error === "" && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book_date"])) {
+if ($error == "" && $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["book_date"])) {
 
     //added the ?? to avoid crashes
     $book_date = $_POST["book_date"];
@@ -45,7 +45,7 @@ if ($error === "" && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book
 
 
     //additional validation, got a ton of crashes
-    if ($hours < 1 || $hours > 8 || $plate === "" || $book_date === "" || $book_time === "") {
+    if ($hours < 1 || $hours > 8 || $plate == "" || $book_date == "" || $book_time == "") {
         $error = "Invalid booking details.";
     }
 
@@ -62,6 +62,16 @@ if ($error === "" && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book
         //https://www.php.net/manual/en/datetime.format.php
         $start_time = date_format($start, "Y-m-d H:i:s");
         $end_time = date_format($end, "Y-m-d H:i:s");
+
+        if ($start_time >= $end_time) {
+            $error = "Invalid time range.";
+        }
+
+        if($start < date_create()) {
+            $error = "Cannot book in the past.";
+        }
+
+        if($error == ""){
 
         $hourly_rate = (float) $driveway["hourly_cost"];
         $total_cost = $hourly_rate * $hours;
@@ -80,9 +90,11 @@ if ($error === "" && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book
         if ($overlap > 0) {
             $error = "Driveway already booked for the selected time range.";
         }
+
+        }
     }
 
-    if ($error === "") {
+    if ($error == "") {
         // insert the booking
         $stmt = $conn->prepare(
             "INSERT INTO booking (driveway_id, driver_id, plate, start_time, end_time, hourly_rate, total_cost)
@@ -95,6 +107,9 @@ if ($error === "" && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book
         exit();
     }
 }
+
+date_default_timezone_set('America/Vancouver');
+$now = date('Y-m-d');
 
 ?>
 
@@ -125,6 +140,13 @@ if ($error === "" && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["book
                 <div class="text-2xl font-bold text-black mt-2 pt-2">Book Driveway</div>
                 <div class="text-sm text-gray-500"><?php echo $driveway["address"]; ?></div>
             </div>
+
+            <?php if ($error !== ""): ?>
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                    <?php echo $error; ?>
+                </div>
+
+            <?php endif; ?>
 
 
             <div class="flex justify-center gap-6">
