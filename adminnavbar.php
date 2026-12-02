@@ -23,7 +23,7 @@
             <a href="map.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">User Management</a>
             <a href="my_driveway.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">Listing Management</a>
             <a href="my_bookings.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">Booking Management</a>
-            <a href="my_bookings.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">Application Management</a>
+            <a href="applicationmanage.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">Application Management</a>
             <a href="my_bookings.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">Report Management</a>
         </div>
 
