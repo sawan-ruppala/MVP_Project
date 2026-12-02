@@ -10,21 +10,47 @@ if (!isset($_SESSION["user_id"])) {
     exit();
 }
 
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $id = (int)($_POST["id"]);
 
-    if ($id > 0) {
-        
-        $stmt = $conn->prepare("INSERT INTO support (booking_id, user_id, title, description) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("iiss", $id, $_SESSION["user_id"], $_POST["title"], $_POST["description"]);
-        $stmt->execute();
+   //validation for support form
+   //for some reason, it doesnt work unless i check isset for the id, even though it should be set from my_bookings.php
+    if (isset($_POST["id"])) {
+        $_SESSION["bookid"] = (int) $_POST["id"];
     }
-
     
+    //if user submits the support form
+    if (isset($_POST["sendsupport"])) {
+
+    //gets the booking id, title and description from the form
+        $id    = (int) ($_SESSION["bookid"] ?? 0);
+        $title = $_POST["title"];
+        $desc  = $_POST["description"];
+            
+        $stmt = $conn->prepare("INSERT INTO report (booking_id, title, description) VALUES (?, ?, ?)");
+            
+        $stmt->bind_param("iss", $id, $title, $desc);
+        
+        $stmt->execute();
+
+        //once done, unsets the booking id part and sends back to booking
+
+        unset($_SESSION["bookid"]);
+
+        //goes to user bookings
+        header("Location: my_bookings.php");
+        exit();
+    }
+}
+
+//if user tries to access the support.php without in dashboard
+//redirects them back
+if (empty($_SESSION["bookid"])) {
+
+    header("Location: my_bookings.php");
+    exit();
+}
 
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -45,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="flex flex-col items-center min-h-screen bg-gray-100">
 
         <div class="mt-16 text-left text-2xl font-bold text-black mb-1">Support</div>
-          <p class="text-sm text-left text-gray-500 mb-6">Use this Form to Submit a Formal Complaint</p>
+        <p class="text-sm text-left text-gray-500 mb-6">Use this Form to Submit a Formal Complaint</p>
 
         <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
 
@@ -67,7 +93,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <br>
 
 
-                <button type="submit" class="w-full mt-4 bg-black text-white py-2 rounded-md hover:bg-gray-800">
+                <button type="submit" name="sendsupport" class="w-full mt-4 bg-black text-white py-2 rounded-md hover:bg-gray-800">
                     Submit Report
                 </button>
 
