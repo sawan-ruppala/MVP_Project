@@ -89,7 +89,7 @@ $now = date_create("now");
                         <td class="border px-4 py-2 text-center">
                             <?php if ($now < $temp_cancel || $now < $start): ?>
 
-                                <form method="POST" action="cancel.php">
+                                <form method="POST" action="cancelbook.php">
                                     <input type="hidden" name="id" value="<?php echo (int) $book["id"]; ?>">
                                     <input class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Cancel">
                                 </form>
@@ -99,6 +99,14 @@ $now = date_create("now");
                                 <div class="text-gray-500 text-sm">Cant cancel</div>
 
                             <?php endif; ?>
+
+                            <br>
+
+                            <form method="POST" action="support.php">
+                                    <input type="hidden" name="id" value="<?php echo (int) $book["id"]; ?>">
+                                    <input class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Support">
+                                </form>
+
                         </td>
 
                     </tr>

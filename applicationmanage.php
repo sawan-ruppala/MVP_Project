@@ -184,6 +184,7 @@ unset($_SESSION["message"]);
                 </form>
 
                 <a target="_blank" href="ownership/<?php echo $applic["ownership"]; ?>" class="bg-yellow-600 text-white px-3 py-2 rounded">Download Report</a>
+                <a target="_blank" href="driveway_pics/<?php echo $applic["image"]; ?>" class="bg-blue-600 text-white px-3 py-2 rounded">View Driveway</a>
 
 
             </td>

@@ -1,3 +1,31 @@
+<?php
+
+//session starts
+session_start();
+include "db.php";
+
+//if user hasnt signed in
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit();
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $id = (int)($_POST["id"]);
+
+    if ($id > 0) {
+        
+        $stmt = $conn->prepare("INSERT INTO support (booking_id, user_id, title, description) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("iiss", $id, $_SESSION["user_id"], $_POST["title"], $_POST["description"]);
+        $stmt->execute();
+    }
+
+    
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
