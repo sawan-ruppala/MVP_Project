@@ -60,23 +60,28 @@ if ($error == "" && $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["book_d
         date_modify($end, "+$hours hours");
 
         //https://www.php.net/manual/en/datetime.format.php
+        //formats it with year month date, then hour minute seconds
         $start_time = date_format($start, "Y-m-d H:i:s");
         $end_time = date_format($end, "Y-m-d H:i:s");
 
+        //if start time bigger than end time
         if ($start_time >= $end_time) {
             $error = "Invalid time range.";
         }
 
+
         if($start < date_create()) {
-            $error = "Cannot book in the past.";
+            $error = "Cannot book in past.";
         }
 
+        //if no errors found
         if($error == ""){
 
         $hourly_rate = (float) $driveway["hourly_cost"];
         $total_cost = $hourly_rate * $hours;
 
         // check for overlapping bookings on this driveway
+        //aka the time range
         $stmt = $conn->prepare(
             "SELECT id FROM booking
              WHERE driveway_id = ?
@@ -85,8 +90,12 @@ if ($error == "" && $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["book_d
         );
         $stmt->bind_param("iss", $driveway_id, $end_time, $start_time);
         $stmt->execute();
+
+        //gets the number of rows returned aka a result
         $overlap= $stmt->get_result()->num_rows;
 
+        //if a row exists aka a result occured from sql request
+        //means overlap time happened
         if ($overlap > 0) {
             $error = "Driveway already booked for the selected time range.";
         }
@@ -108,7 +117,11 @@ if ($error == "" && $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["book_d
     }
 }
 
+
+//https://www.php.net/manual/en/function.date-default-timezone-set.php
 date_default_timezone_set('America/Vancouver');
+
+//curent date
 $now = date('Y-m-d');
 
 ?>

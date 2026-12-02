@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
         //if the appconvert returns nothing or null or whatever.
-        if ($applic["address"] == "" || $applic["postal"] == "" || $location === null) {
+        if ($applic["address"] == "" || $applic["postal"] == "" || $location == null) {
 
             $error = "Address no exist.";
 
@@ -67,13 +67,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 "issssddds",
                 $applic["owner_id"],
+
                 $applic["title"],
+
                 $applic["description"],
+
                 $applic["address"],
+
                 $applic["postal"],
+
                 $lat,
+
                 $long,
+
                 $applic["hourly_cost"],
+
                 $applic["image"]
 
 
@@ -105,10 +113,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     }
 
-    $message = "";
+    $error = "";
 
     // Redirect so refreshing doesn't repeat the action
-    $_SESSION["message"] = $message;
+    $_SESSION["error"] = $error;
     header("Location: applications.php");
     exit;
 }
@@ -120,10 +128,10 @@ $stmt->execute();
 $apps = $stmt->get_result();
 
 
-// Show the flash message after redirect
+// Show the flash error after redirect
 //note for sawan: prevents glitches
-$error = $_SESSION["message"] ?? "";
-unset($_SESSION["message"]);
+$error = $_SESSION["error"] ?? "";
+unset($_SESSION["error"]);
 
 
 ?>
@@ -143,7 +151,7 @@ unset($_SESSION["message"]);
 
     <?php if ($error != ""): ?>
 
-    <p class="my-4 p-3 bg-blue-50 text-blue-800 rounded text-sm"><? echo htmlspecialchars($error) ?></p>
+    <p class="my-4 p-3 bg-blue-50 text-blue-800 rounded text-sm"><?php echo htmlspecialchars($error) ?></p>
 
     <?php endif; ?>
 
@@ -166,20 +174,20 @@ unset($_SESSION["message"]);
         <tr class="border-t">
             <td class="p-3"><?php echo $applic["id"] ?></td>
             <td class="p-3"><?php echo $applic["owner_id"] ?></td>
-            <td class="p-3"><?php echo htmlspecialchars($applic["title"]) ?></td>
-            <td class="p-3"><?php echo htmlspecialchars($applic["address"]) ?></td>
-            <td class="p-3"><?php echo htmlspecialchars($applic["postal"]) ?></td>
+            <td class="p-3"><?php echo $applic["title"] ?></td>
+            <td class="p-3"><?php echo $applic["address"] ?></td>
+            <td class="p-3"><?php echo $applic["postal"] ?></td>
             <td class="p-3">$<?php echo $applic["hourly_cost"] ?></td>
             <td class="p-3 flex gap-2">
 
 
                 <form method="POST">
-                    <input type="hidden" name="id" value="<?= $applic["id"] ?>">
+                    <input type="hidden" name="id" value="<?php echo $applic["id"] ?>">
                     <button name="action" value="approve" class="bg-green-600 text-white px-3 py-2 rounded">Approve</button>
                 </form>
 
                 <form method="POST">
-                    <input type="hidden" name="id" value="<?= $applic["id"] ?>">
+                    <input type="hidden" name="id" value="<?php echo $applic["id"] ?>">
                     <button name="action" value="deny" class="bg-red-600 text-white px-3 py-2 rounded">Deny</button>
                 </form>
 

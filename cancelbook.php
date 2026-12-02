@@ -17,14 +17,13 @@ if(!isset($_POST["id"])) {
     exit();
 }
 
-if($_SERVER["REQUEST_METHOD"] === "POST") {
+if($_SERVER["REQUEST_METHOD"] == "POST") {
 
-
-$stmt = $conn->prepare(
-    "DELETE FROM booking
-     WHERE id = ? AND driver_id = ?"
+//deletes from booking
+$stmt = $conn->prepare("DELETE FROM booking WHERE id = ? AND driver_id = ?"
 );
 
+//uses id and driver id aka the user
 $stmt->bind_param("ii", $id, $driver_id);
 $stmt->execute();
 

@@ -21,6 +21,7 @@ $stmt->execute();
 
 $bookings = $stmt->get_result();
 
+//current time
 $now = date_create("now");
 
 ?>
@@ -80,13 +81,15 @@ $now = date_create("now");
 
                     <tr class="border">
 
-                        <td class="border px-4 py-2"><?php echo htmlspecialchars($book["plate"]); ?></td>
-                        <td class="border px-4 py-2"><?php echo htmlspecialchars($book["start_time"]); ?></td>
-                        <td class="border px-4 py-2"><?php echo htmlspecialchars($book["end_time"]); ?></td>
+                        <td class="border px-4 py-2"><?php echo $book["plate"]; ?></td>
+                        <td class="border px-4 py-2"><?php echo $book["start_time"]; ?></td>
+                        <td class="border px-4 py-2"><?php echo $book["end_time"] ; ?></td>
                         <td class="border px-4 py-2"><?php echo "$" . number_format($book["hourly_rate"], 2); ?></td>
                         <td class="border px-4 py-2"><?php echo "$" . number_format($book["total_cost"], 2); ?></td>
 
                         <td class="border px-4 py-2 text-center">
+
+
                             <?php if ($now < $temp_cancel || $now < $start): ?>
 
                                 <form method="POST" action="cancelbook.php">
