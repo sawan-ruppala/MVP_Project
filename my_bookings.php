@@ -11,7 +11,7 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 //saves a variable with session id
-$driver_id = (int) $_SESSION["user_id"];
+$driver_id = $_SESSION["user_id"];
 
 $stmt = $conn->prepare("SELECT * FROM booking WHERE driver_id = ? ORDER BY start_time DESC");
 
