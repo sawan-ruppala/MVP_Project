@@ -82,8 +82,13 @@ $now = date_create("now");
                     <tr class="border">
 
                         <td class="border px-4 py-2"><?php echo $book["plate"]; ?></td>
-                        <td class="border px-4 py-2"><?php echo $book["start_time"]; ?></td>
-                        <td class="border px-4 py-2"><?php echo $book["end_time"] ; ?></td>
+                        
+                        <td class="border  px-4 py-2"><?php echo date("jS F Y, g:i A", strtotime($book["start_time"])); ?></td>
+
+                        <td class="border  px-4 py-2"><?php echo date("jS F Y, g:i A", strtotime($book["end_time"])); ?></td>
+
+
+
                         <td class="border px-4 py-2"><?php echo "$" . number_format($book["hourly_rate"], 2); ?></td>
                         <td class="border px-4 py-2"><?php echo "$" . number_format($book["total_cost"], 2); ?></td>
 

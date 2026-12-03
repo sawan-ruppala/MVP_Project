@@ -46,6 +46,8 @@ while ($money = $result->fetch_assoc()) {
 //restarts the search of the result so it loops back to beginning
 $result->data_seek(0);
 
+//https://stackoverflow.com/questions/3404699/how-to-get-am-pm-from-a-datetime-in-php
+//https://stackoverflow.com/questions/44105427/how-to-display-date-as-day-month-year
 ?>
 
 <!DOCTYPE html>
@@ -77,6 +79,7 @@ $result->data_seek(0);
                     <th class="border  px-4 py-2">End</th>
                     <th class="border  px-4 py-2">Hourly Rate</th>
                     <th class="border  px-4 py-2">Total</th>
+                    <th class="border  px-4 py-2">Options</th>
                 </tr>
             </thead>
             <tbody>
@@ -88,10 +91,24 @@ $result->data_seek(0);
                     <tr class="border">
                         <td class="border  px-4 py-2"><?php echo ($drive["title"]); ?></td>
                         <td class="border  px-4 py-2"><?php echo ($drive["plate"]); ?></td>
-                        <td class="border  px-4 py-2"><?php echo $drive["start_time"]; ?></td>
-                        <td class="border  px-4 py-2"><?php echo $drive["end_time"]; ?></td>
+
+
+                        <td class="border  px-4 py-2"><?php echo date("jS F Y, g:i A", strtotime($drive["start_time"])); ?></td>
+
+                        <td class="border  px-4 py-2"><?php echo date("jS F Y, g:i A", strtotime($drive["end_time"])); ?></td>
+
+
                         <td class="border  px-4 py-2">$<?php echo number_format($drive["hourly_rate"], 2); ?></td>
                         <td class="border  px-4 py-2">$<?php echo number_format($drive["total_cost"], 2); ?></td>
+
+                        <td class="border  px-4 py-2">
+                    
+                        <form method="POST" action="support.php">
+                                    <input type="hidden" name="id" value="<?php echo (int) $drive["id"]; ?>">
+                                    <input class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Support">
+                                </form>
+
+                        </td>
                     </tr>
 
                 <?php endwhile; ?>
