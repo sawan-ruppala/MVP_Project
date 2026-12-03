@@ -3,10 +3,12 @@
 <html lang="en">
 
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <script src="https://cdn.tailwindcss.com"></script>
+
 </head>
 
 
@@ -26,6 +28,7 @@
             <a href="map.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">Search Driveways</a>
             <a href="my_driveway.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">My Driveways</a>
             <a href="my_bookings.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">My Bookings</a>
+            <a href="my_earning.php" class="text-sm px-3 py-2 text-gray-500 hover:text-black">My Earnings</a>
         </div>
 
 
