@@ -117,7 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Redirect so refreshing doesn't repeat the action
     $_SESSION["error"] = $error;
-    header("Location: applications.php");
+    header("Location: applicationmanage.php");
     exit;
 }
 

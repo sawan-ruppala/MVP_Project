@@ -5,12 +5,8 @@ include "db.php";
 
 include "coordinate.php";
 
-//if user hasnt signed in
-if (!isset($_SESSION["user_id"])) {
-    header("Location: login.php");
-    exit();
-}
 
+$user_id = $_SESSION["user_id"] ?? "";
 
 //default map
 $lat = 49.2827;
@@ -19,7 +15,7 @@ $long = -123.1207;
 //Selects all the driveways
 //get the driveway info from the database
 $stmt = $conn->prepare("SELECT * FROM driveways WHERE owner_id != ? AND status = 'open'");
-$stmt->bind_param("i", $_SESSION["user_id"]);
+$stmt->bind_param("i", $user_id);
 $stmt->execute();
 $driveway = $stmt->get_result();
 
