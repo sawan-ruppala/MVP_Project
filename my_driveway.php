@@ -3,6 +3,13 @@
 session_start();
 include "db.php";
 
+//if user hasnt signed in
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit();
+}
+
+
 //get the driveway info from the database
 $stmt = $conn->prepare("SELECT * FROM driveways WHERE owner_id = ?");
 $stmt->bind_param("i", $_SESSION["user_id"]);

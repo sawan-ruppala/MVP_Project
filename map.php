@@ -5,6 +5,13 @@ include "db.php";
 
 include "coordinate.php";
 
+//if user hasnt signed in
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit();
+}
+
+
 //default map
 $lat = 49.2827;
 $long = -123.1207;

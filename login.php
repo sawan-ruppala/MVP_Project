@@ -4,7 +4,7 @@ include "db.php";
 
 $error = "";
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     //gets the information from the user
     $email = trim($_POST["email"]);
