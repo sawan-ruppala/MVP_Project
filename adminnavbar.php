@@ -1,4 +1,12 @@
 
+<?php
+
+//https://www.php.net/manual/en/function.date-default-timezone-set.php
+date_default_timezone_set('America/Vancouver');
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
