@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     unset($_SESSION['description']);
     unset($_SESSION['hourly_cost']);
 
-    header("Location: my_listings.php");
+    header("Location: my_driveway.php");
 
     }
 
