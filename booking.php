@@ -6,6 +6,9 @@
 session_start();
 include "db.php";
 
+//https://www.php.net/manual/en/function.date-default-timezone-set.php
+date_default_timezone_set('America/Vancouver');
+
 $error = "";
 
 if (!isset($_SESSION["user_id"])) {
@@ -116,10 +119,6 @@ if ($error == "" && $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["book_d
         exit();
     }
 }
-
-
-//https://www.php.net/manual/en/function.date-default-timezone-set.php
-date_default_timezone_set('America/Vancouver');
 
 //curent date
 $now = date('Y-m-d');
