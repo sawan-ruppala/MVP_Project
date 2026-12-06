@@ -2,11 +2,6 @@
 
 require_once 'camera_response_processor.php';
 
-
-$img = 'test1.jpg';  // *** Uncomment and modify this value to test different images ***
-recognizer($img);    // *** Uncomment to manually test ***
-
-
 function recognizer($img) {
     
     header('Content-Type: application/json');
