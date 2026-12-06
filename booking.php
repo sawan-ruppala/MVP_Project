@@ -219,7 +219,7 @@ $now = date('Y-m-d');
                 <div class="bg-white border border-gray-500 p-6 w-2/5 h-1/4 space-y-4">
 
                     <img class="h-48 w-96 object-contain"
-                        src="driveway_pics/<?php echo htmlspecialchars($driveway['image']); ?>" alt="Driveway photo">
+                        src="driveway_pics/<?php echo $driveway['image']; ?>" alt="Driveway photo">
 
 
                     <div class="font-bold">Driveway Information</div>

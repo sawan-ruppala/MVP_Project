@@ -21,14 +21,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //if user submits the support form
     if (isset($_POST["sendsupport"])) {
 
+    if ($_FILES["image"]["type"] != "image/png") {
+        echo "Image must be a PNG.";
+        die();
+    }
+
     //gets the booking id, title and description from the form
         $id    = (int) ($_SESSION["bookid"] ?? 0);
         $title = $_POST["title"];
         $desc  = $_POST["description"];
+        $user_id = $_SESSION["user_id"];
+
+        $image = $_SESSION["user_id"]. rand(1,9) . uniqid() . ".png";
+        $image_path = "problem/". $image;
+        move_uploaded_file($_FILES["image"]["tmp_name"], $image_path);
+
+
             
-        $stmt = $conn->prepare("INSERT INTO report (booking_id, title, description) VALUES (?, ?, ?)");
+        $stmt = $conn->prepare("INSERT INTO report (booking_id, title, description, problem, user_id) VALUES (?, ?, ?, ?, ?)");
             
-        $stmt->bind_param("iss", $id, $title, $desc);
+        $stmt->bind_param("isssi", $id, $title, $desc, $image, $user_id);
         
         $stmt->execute();
 
@@ -75,7 +87,7 @@ if (empty($_SESSION["bookid"])) {
 
         <div class="w-full max-w-md bg-white p-8 border border-gray-200 rounded-xl">
 
-            <form method="POST" class="space-y-4">
+            <form method="POST" enctype="multipart/form-data" class="space-y-4">
 
                 <div>
                     <label for="title" class="block text-xs text-gray-500 uppercase mb-1">Title of Issue</label>
@@ -89,6 +101,11 @@ if (empty($_SESSION["bookid"])) {
                     <input type="text" id="description" name="description" required
                         class="w-full px-4 py-16 bg-gray-100 border border-gray-300 rounded-md">
                 </div>
+
+                 <div>
+                <label for="image" class="block text-xs text-gray-500 uppercase mb-1">Photo of Problem (PNG)</label>
+                <input type="file" id="image" name="image" accept=".png" class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md">
+            </div>
 
                 <br>
 

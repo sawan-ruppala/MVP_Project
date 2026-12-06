@@ -37,8 +37,12 @@ $driveway = $stmt->get_result()
     <?php include "navbar.php"; ?>
 
     <div class="min-h-screen bg-gray-100 py-10 px-4">
-  <div class="text-2xl font-bold text-center text-black mb-8">My Driveways</div>
-  <a class="text-slate-500 text-center hover:text-slate-700 hover:underline" href="apply_1.php">Submit a Driveway? Click here.</a>
+  <div class="text-center">
+  <div class="text-2xl font-bold text-black mb-8">My Driveways</div>
+  <a class="text-slate-500 hover:text-slate-700 hover:underline" href="apply_1.php">Want To Submit a Driveway? Click Here.</a>
+</div>
+  <br>
+  <br>
   <table class="w-full mx-auto max-w-4xl bg-white border border-gray-200">
     <thead>
       <tr class="bg-slate-500 text-white">
@@ -84,7 +88,7 @@ $driveway = $stmt->get_result()
                                             <input type="hidden" name="status" value="closed">
                                   
                                     
-                                            <input class="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded"
+                                            <input class="bg-red-600 hover:bg-red-900 text-white font-bold py-2 px-4 rounded"
                                         type="submit" value="Set Closed">
                                          </form>
                            
@@ -97,18 +101,11 @@ $driveway = $stmt->get_result()
 
                                 <input type="hidden" name="status" value="open">
 
-                                <input class="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded"
+                                <input class="bg-green-600 hover:bg-green-900 text-white font-bold py-2 px-4 rounded"
                                         type="submit" value="Set Open">
                                 </form>
                                 
                             <?php endif; ?>
-
-
-                                        <form method="POST" action="delete.php">
-
-                                          <input class="mt-4 bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Delete">
-                                        </form>
-
                                     </td>
 
                                 </tr>
