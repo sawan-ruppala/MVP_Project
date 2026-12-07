@@ -26,7 +26,7 @@ function get_driver_id(string $plate) {                   // *** Placeholder fun
     return 13;
 }
 
-function create_booking(int $driver_id, string $plate, int $driveway_id, int $hours, float $hourly_rate) {   // *** Placeholder function for creating booking from userID and plate ***
+function create_booking(int $driver_id, string $plate, int $driveway_id, int $hours, float $hourly_rate) {   // Function for creating booking
     // echo "\nBooking created. UserID: $userid Plate: $plate";
 
     $book_date = date('Y-m-d H:i:s');
