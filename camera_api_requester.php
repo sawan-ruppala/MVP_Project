@@ -3,7 +3,8 @@
 require_once 'camera_response_processor.php';
 
 function recognizer($img) {
-    
+    include "apikeys.php";
+
     header('Content-Type: application/json');
 
     // Create CURL file
@@ -30,7 +31,7 @@ function recognizer($img) {
 
     // API authentication
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        'Authorization: Token 79ee41c29a43cff454bcf1b38774067caf99cd37'
+        'Authorization: Token ' . $plate_recognizer_key
     ]);
 
     // Execute request
