@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = $_POST["password"];
 
     //looks for the user with that email
-    $stmt = $conn->prepare("SELECT id, first_name, password FROM users WHERE email = ?");
+    $stmt = $conn->prepare("SELECT id, first_name, password, access FROM users WHERE email = ?");
     $stmt->bind_param("s", $email);
     $stmt->execute();
 
@@ -24,15 +24,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //checks the user exists and the password matches the hash in the db
     if ($user && password_verify($password, $user["password"])) {
 
-        //stores the user's information while logged in
-        $_SESSION["user_id"] = $user["id"];
+            //stores the user's information while logged in
+            $_SESSION["user_id"] = $user["id"];
 
-        header("Location: map.php");
-        exit();
-    } else {
+            //redirects the user based on their access
+            if ($user["access"] == "admin") {
+            header("Location: usermanagement.php");
+
+            } else {
+
+            header("Location: map.php");
+            }
+
+            exit();
+
+        } else {
         $error = "Wrong email or password.";
+        }
     }
-}
 ?>
 
 
@@ -46,10 +55,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    </head>
 
 
-<body>
+    <body>
 
 
         <?php include "navbar.php"; ?>

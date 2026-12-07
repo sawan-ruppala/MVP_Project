@@ -2,11 +2,9 @@
 session_start();
 include "db.php";
 
-// Checking for if the user is logged in otherwise redirects back to login
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
-}
+//user authentication/ access level check
+require "admincheck.php";
+
 
 //Read search filters
 $id = trim($_GET['id'] ?? '');
@@ -14,6 +12,21 @@ $driveway_id = trim($_GET['driveway_id'] ?? '');
 $driver_id = trim($_GET['driver_id'] ?? '');
 $plate = trim($_GET['plate'] ?? '');
 $search = isset($_GET['search']);
+
+//Deletes the selected booking
+if (isset($_POST['delete_booking'])) {
+
+    //retrieves the bookings unique ID for deletion
+    $delete_id = (int) $_POST['delete_booking_id'];
+
+    $stmt = $conn->prepare("DELETE FROM booking WHERE id = ?");
+    $stmt->bind_param("i", $delete_id);
+    $stmt->execute();
+    $stmt->close();
+
+    header("Location: bookingmanagement.php?search=1");
+    exit();
+}
 
 //Displays ordinary text, implmented to stop cross site scripting 
 function info($value) {
@@ -121,7 +134,7 @@ if ($plate != "") {
                     <input name="driveway_id"
                            value="<?= info($driveway_id) ?>"
                            class="w-full border rounded p-2 text-sm"
-                           placeholder="enter owner id">
+                           placeholder="enter driveway id">
                 </div>
 
                 <div>
@@ -131,7 +144,7 @@ if ($plate != "") {
                     <input name="driver_id"
                            value="<?= info($driver_id) ?>"
                            class="w-full border rounded p-2 text-sm"
-                           placeholder="enter title">
+                           placeholder="enter driver id">
                 </div>
                 
                 <div>
@@ -141,7 +154,7 @@ if ($plate != "") {
                     <input name="plate"
                            value="<?= info($plate) ?>"
                            class="w-full border rounded p-2 text-sm"
-                           placeholder="enter address">
+                           placeholder="enter plate">
                 </div>
             </div>
 
@@ -170,6 +183,7 @@ if ($plate != "") {
                     <th class="p-4">driveway_id</th>
                     <th class="p-4">driver_id</th>
                     <th class="p-4">plate</th>
+                    <th class="p-4">Actions</th>
 
                 </tr>
             </thead>

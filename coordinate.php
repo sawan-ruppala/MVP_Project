@@ -9,7 +9,7 @@ function get_coordinates($address)
     include "apikeys.php";
 
     //test search it here only in the Playland Amusement Park)
-    $search = $address . ", " . "British Columbia, Canada";
+    $search = urlencode($address . ", " . "British Columbia, Canada");
 
     //always tries to locate within canada, and within British Columbia coordinate range
     $url = "https://api.mapbox.com/search/searchbox/v1/forward?q=" . $search . "&country=ca&bbox=-139.06,48.30,-114.03,60.00&limit=1&access_token=" . $mapbox_key;
@@ -19,6 +19,10 @@ function get_coordinates($address)
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     $response = curl_exec($ch);
+
+    if ($response === false) {
+        die("cURL Error: " . curl_error($ch));
+    }
 
     //needs this to convert the messy data into a JSON format
 //easier to use in PHP
@@ -49,7 +53,7 @@ function appconvert($address, $postalcode)
     include "apikeys.php";
 
     //test search it here only in the Playland Amusement Park)
-    $search = $address . $postalcode . ", " . "British Columbia, Canada";
+    $search = urlencode($address . ", " . $postalcode . ", " . "British Columbia, Canada");
 
     //always tries to locate within canada, and within British Columbia coordinate range
     $url = "https://api.mapbox.com/search/searchbox/v1/forward?q=" . $search . "&country=ca&bbox=-139.06,48.30,-114.03,60.00&limit=1&access_token=" . $mapbox_key;
@@ -59,6 +63,10 @@ function appconvert($address, $postalcode)
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     $response = curl_exec($ch);
+
+    if ($response === false) {
+        die("cURL Error: " . curl_error($ch));
+    }
 
     //needs this to convert the messy data into a JSON format
 //easier to use in PHP

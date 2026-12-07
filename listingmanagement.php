@@ -2,11 +2,8 @@
 session_start();
 include "db.php";
 
-// Checking for if the user is logged in otherwise redirects back to login
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
-}
+//user authentication/ access level check
+require "admincheck.php";
 
 //Read search filters
 $id = trim($_GET['id'] ?? '');
@@ -14,6 +11,21 @@ $owner_id = trim($_GET['owner_id'] ?? '');
 $title = trim($_GET['title'] ?? '');
 $address = trim($_GET['address'] ?? '');
 $search = isset($_GET['search']);
+
+//Deletes the selected driveway
+if (isset($_POST['delete_driveway'])) {
+
+    //retrieves the driveway unique ID for deletion
+    $delete_id = (int) $_POST['delete_driveway_id'];
+
+    $stmt = $conn->prepare("DELETE FROM driveways WHERE id = ?");
+    $stmt->bind_param("i", $delete_id);
+    $stmt->execute();
+    $stmt->close();
+
+    header("Location: listingmanagement.php?search=1");
+    exit();
+}
 
 //Displays ordinary text for cross site scripting 
 function info($value) {
@@ -50,7 +62,7 @@ if ($address != "") {
     $params[] = "%" . $address . "%";
 }
 
-    //Executes only when at least one filter is entered
+    //searchs only when at least one filter is entered
     if (!empty($params)) {
 
         $sql .= " ORDER BY id ASC";
@@ -149,7 +161,7 @@ if ($address != "") {
                     Search
                 </button>
                 <!-- refreshs page to clear filters -->
-                <a href="usermanagement.php"
+                <a href="listingmanagement.php"
                    class="px-4 py-2 text-sm text-gray-500">
                     Clear
                 </a>
@@ -201,7 +213,7 @@ if ($address != "") {
 
                             <input type="hidden"
                                 name="delete_driveway_id"
-                                value="<?= info($listing['id']) ?>">
+                                value="<?= info($driveway['id']) ?>">
 
                             <button type="submit"
                                     name="delete_driveway"
@@ -215,11 +227,11 @@ if ($address != "") {
                 <?php endforeach; ?>
 
                 <!-- message displayed on table if no results are retrieved from DB -->
-                <?php if (empty($users)): ?>
+                <?php if (empty($driveways)): ?>
                 <tr>
                     <td colspan="6"
                         class="p-8 text-center text-gray-500">
-                        No users found.
+                        No listings found.
                     </td>
                 </tr>
                 <?php endif; ?>

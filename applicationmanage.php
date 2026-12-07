@@ -5,6 +5,9 @@ session_start();
 include "db.php";         
 include "coordinate.php";  
 
+//user authentication/ access level check
+require "admincheck.php";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 //gets the id of the application

@@ -4,6 +4,9 @@
 session_start();
 include "db.php";           
 
+//user authentication/ access level check
+require "admincheck.php";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 

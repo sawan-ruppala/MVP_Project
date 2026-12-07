@@ -2,11 +2,8 @@
 session_start();
 include "db.php";
 
-// Checking for if the user is logged in otherwise redirects back to login
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
-}
+//user authentication/ access level check
+require "admincheck.php";
 
 //Read search filters
 $user_id = trim($_GET['user_id'] ?? '');
@@ -15,12 +12,29 @@ $last_name = trim($_GET['last_name'] ?? '');
 $email = trim($_GET['email'] ?? '');
 $search = isset($_GET['search']);
 
+//Deletion of user from DB is delete button is pressed
+if (isset($_POST['delete_user'])) {
+
+    //retrieves the users unique ID for deletion
+    $delete_id = (int) $_POST['delete_user_id'];
+
+    //query for deletion of particular user ID
+    $stmt = $conn->prepare("DELETE FROM users WHERE id = ?");
+    $stmt->bind_param("i", $delete_id);
+    $stmt->execute();
+    $stmt->close();
+
+    header("Location: usermanagement.php?search=1");
+    exit();
+}
+
 //Displays ordinary text for cross site scripting 
 function info($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-//Getting columns from MariaDB
+
+//Getting columns from database
 $users = [];
 
 if ($search) {
@@ -51,7 +65,7 @@ if ($email != "") {
     $params[] = "%" . $email . "%";
 }
 
-    //Executes only when at least one filter is entered
+    //Searchs when at least one filter is entered
     if (!empty($params)) {
 
         $sql .= " ORDER BY id ASC";
