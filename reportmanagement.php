@@ -95,7 +95,7 @@ unset($_SESSION["error"]);
           <?php if($applic["resolved"] == "Needs Support"): ?>
                 <form method="POST">
                     <input type="hidden" name="id" value="<?php echo $applic["id"] ?>">
-                    <button name="action" value="resolved" class="bg-red-600 text-white px-3 py-2 rounded">Resolved</button>
+                    <button name="action" value="resolved" class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded">Mark as Resolved</button>
                 </form>
 
             <?php else: ?>

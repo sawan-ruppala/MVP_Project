@@ -10,6 +10,8 @@ if (!isset($_SESSION["user_id"])) {
     exit();
 }
 
+$error = "";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
    //validation for support form
@@ -22,9 +24,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_POST["sendsupport"])) {
 
     if ($_FILES["image"]["type"] != "image/png") {
-        echo "Image must be a PNG.";
-        die();
+        $error = "Image must be a PNG.";
     }
+
+    if($error =="") {
 
     //gets the booking id, title and description from the form
         $id    = (int) ($_SESSION["bookid"] ?? 0);
@@ -51,6 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         //goes to user bookings
         header("Location: my_bookings.php");
         exit();
+    }
     }
 }
 
@@ -104,7 +108,7 @@ if (empty($_SESSION["bookid"])) {
 
                  <div>
                 <label for="image" class="block text-xs text-gray-500 uppercase mb-1">Photo of Problem (PNG)</label>
-                <input type="file" id="image" name="image" accept=".png" class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md">
+                <input type="file" id="image" name="image" required accept=".png" class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md">
             </div>
 
                 <br>
