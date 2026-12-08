@@ -29,10 +29,11 @@ function get_driver_id(string $plate) {                   // *** Placeholder fun
 function create_booking(int $driver_id, string $plate, int $driveway_id, int $hours, float $hourly_rate) {   // Function for creating booking
     // echo "\nBooking created. UserID: $userid Plate: $plate";
 
-    $book_date = date('Y-m-d H:i:s');
+    $book_date = date('Y-m-d H:i:s', strtotime('-8 hours'));    
     $book_time = $book_date;
 
     $start = new DateTime();  // Creates DateTime object, not string
+    $start->modify('-8 hours');
     $end = clone $start;
     $end->modify("+$hours hours");
 
@@ -70,10 +71,10 @@ function create_booking(int $driver_id, string $plate, int $driveway_id, int $ho
         $end_time = date_format($end, "Y-m-d H:i:s");
 
 
-        //if start time bigger than end time
-        if ($start_time >= $end_time) {
-            $error = "Invalid time range.";
-        }
+        // if start time bigger than end time
+        // if ($start_time >= $end_time) {
+        //     $error = "Invalid time range.";
+        // }
 
         // if($start < date_create()) {
         //     $error = "Cannot book in past.";
@@ -116,8 +117,8 @@ function create_booking(int $driver_id, string $plate, int $driveway_id, int $ho
         $stmt->bind_param("iisssdd", $driveway_id, $driver_id, $plate, $start_time, $end_time, $hourly_rate, $total_cost);
         $stmt->execute();
 
-        header("Location: my_bookings.php");
-        exit();
+        // header("Location: my_bookings.php");
+        // exit();
     }
 
     echo $error;

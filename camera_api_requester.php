@@ -5,7 +5,7 @@ require_once 'camera_response_processor.php';
 function recognizer($img) {
     include "apikeys.php";
 
-    header('Content-Type: application/json');
+    // header('Content-Type: application/json');
 
     // Create CURL file
     $cFile = curl_file_create(
