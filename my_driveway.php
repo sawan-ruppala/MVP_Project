@@ -10,6 +10,19 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 
+//Delete driveway from db, db cascades changes but retains integrity of records
+if (isset($_POST["delete_driveway"])) {
+
+    $id = $_POST["delete_driveway_id"];
+
+    $stmt = $conn->prepare("DELETE FROM driveways WHERE id = ? AND owner_id = ?");
+    $stmt->bind_param("ii", $id, $_SESSION["user_id"]);
+    $stmt->execute();
+
+    header("Location: my_driveway.php");
+    exit();
+}
+
 //get the driveway info from the database
 $stmt = $conn->prepare("SELECT * FROM driveways WHERE owner_id = ?");
 $stmt->bind_param("i", $_SESSION["user_id"]);
@@ -83,16 +96,29 @@ $driveway = $stmt->get_result()
                                             <form method="POST" action="toggle.php">
                                    
                                             <input type="hidden" name="id" value="<?php echo (int) $driveways["id"]; ?>">
-                                  
                                    
                                             <input type="hidden" name="status" value="closed">
                                   
-                                    
                                             <input class="bg-red-600 hover:bg-red-900 text-white font-bold py-2 px-4 rounded"
                                         type="submit" value="Set Closed">
                                          </form>
                            
                                     <?php endif; ?>
+
+                                     <!-- Delete button -->
+                                    <form method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this driveway this will remove all existing bookings and reports.');">
+
+                                        <input type="hidden"
+                                            name="delete_driveway_id"
+                                            value="<?php echo (int) $driveways["id"]; ?>">
+
+                                        <button type="submit"
+                                                name="delete_driveway"
+                                                class="bg-red-600 hover:bg-red-900 text-white font-bold py-2 px-4 rounded">
+                                            Delete
+                                        </button>
+                                    </form>
 
                             <?php if ($driveways["status"] === "closed"): ?>
                                  <form method="POST" action="toggle.php">
