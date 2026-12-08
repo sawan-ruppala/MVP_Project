@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -19,6 +20,9 @@ $stmt->bind_param("i", $user_id);
 $stmt->execute();
 $driveway = $stmt->get_result();
 
+//Stores all driveways into an array to be used for displaying in the sidebar and map
+$driveway_list = $driveway->fetch_all(MYSQLI_ASSOC);
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     //additional support to check if searchbar empty
@@ -35,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Search Driveways</title>
     <script src="https://cdn.tailwindcss.com"></script>
 
 
@@ -56,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 
 
-<body>
+<body class="bg-slate-50">
 
 
 
@@ -64,24 +68,141 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php include "navbar.php"; ?>
 
 
-    <!-- Searchbar for typing address to focus on specific area -->
-    <div class="min-h-screen bg-gray-100 px-6 py-8">
+    <main class="max-w-screen-2xl mx-auto px-6 py-8">
 
-        <form method="POST" class="flex gap-2 mb-2">
+        <div class="mb-6">
 
-            <input type="text" id="searchbar" name="searchbar" placeholder="Type an Address"
-                class="border border-gray-300 px-4 py-3 w-1/5">
+            <h1 class="text-3xl font-bold text-gray-900">
+                Search Driveways
+            </h1>
 
-            <button type="submit" class="bg-slate-600 text-white font-bold py-2 px-4 rounded w-1/5">Submit</button>
-
-        </form>
-
-
-        <!--  LeafletJS Map Part   -->
-
-        <div class="flex items-center justify-center h-screen bg-gray-100">
-            <div id="map" class="w-full max-w-7xl h-[600px]"></div>
         </div>
+
+
+        <!-- Searchbar for typing address to focus on specific area -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+
+            <form method="POST" class="flex flex-col sm:flex-row gap-3">
+
+                <input type="text" id="searchbar" name="searchbar" placeholder="Type an Address"
+                    value="<?php echo htmlspecialchars($searchbar ?? ''); ?>"
+                    class="border border-gray-300 rounded-lg px-4 py-3 flex-1 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <button type="Locate"
+                    class="bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 px-8 rounded-lg">
+                    Locate
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Splits the page into 3 columns, 1 for the driveway list and 2 for the map -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5 h-[650px] overflow-y-auto">
+
+                <h2 class="text-xl font-semibold text-gray-900">
+                    Available Parking
+                </h2>
+
+                <!-- displays the total number of available driveways -->
+                <p class="text-sm text-gray-500 mt-1 mb-5">
+                    <?php echo count($driveway_list); ?> parking listings
+                </p>
+
+                <!-- Checks if there are any driveways to display if none displays a message-->
+                <?php if (empty($driveway_list)): ?>
+
+                    <p class="text-gray-500 text-sm">
+                        No parking listings found.
+                    </p>
+
+                <?php endif; ?>
+
+                <!--Loops through driveways and assigns them an index to be later called by focusMarker for displaying-->
+                <?php foreach ($driveway_list as $index => $driveways): ?>
+
+                    <div class="border border-gray-200 rounded-xl p-4 mb-4 hover:shadow-md transition">
+
+                        <div class="flex justify-between items-start gap-2">
+
+                            <h3 class="font-semibold text-gray-900">
+                                <?php echo htmlspecialchars($driveways['title']); ?>
+                            </h3>
+
+                            <span class="bg-green-50 text-green-700 text-xs font-medium px-2 py-1 rounded-full">
+                                Open
+                            </span>
+
+                        </div>
+
+
+                        <p class="text-sm text-gray-500 mt-2">
+                            <?php echo htmlspecialchars($driveways['address']); ?>
+                        </p>
+
+
+                        <div class="mt-4">
+
+                            <span class="text-xl font-bold text-slate-800">
+                                $<?php echo number_format($driveways['hourly_cost'], 2); ?>
+                            </span>
+
+                            <span class="text-sm text-gray-500">
+                                / hour
+                            </span>
+
+                        </div>
+
+
+                        <div class="flex gap-2 mt-4">
+                            <!-- passes the index of the driveway to focusMarker function to be able to locate it on the map-->
+                            <button type="button"
+                                onclick="focusMarker(<?php echo $index; ?>)"
+                                class="flex-1 border border-gray-300 hover:bg-gray-100 text-gray-700 text-sm font-medium py-2 px-3 rounded-lg">
+
+                                View on Map
+
+                            </button>
+
+                            <!-- Passes the id of the chosen driveway to booking.php-->
+                            <form action="booking.php" method="post" class="flex-1">
+
+                                <input type="hidden" name="name"
+                                    value="<?php echo (int) $driveways['id']; ?>">
+
+                                <button type="submit"
+                                    class="w-full bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium py-2 px-3 rounded-lg">
+
+                                    Book Now
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+
+
+            <!--  LeafletJS Map Part   -->
+
+            <div class="lg:col-span-2">
+
+                <div id="map"
+                    class="w-full h-[650px] rounded-xl border border-gray-200 shadow-sm z-0">
+                </div>
+
+            </div>
+
+        </div>
+
 
         <script>
             var map = L.map('map').setView([<?php echo $lat; ?>, <?php echo $long; ?>], 18);
@@ -95,7 +216,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             var markers = [];
 
             //goes through each row and adds them individually
-            <?php while ($driveways = $driveway->fetch_assoc()): ?>
+            <?php foreach ($driveway_list as $driveways): ?>
 
                 //had to echo location as an int to be able to use in booking.php when time to book. 
 
@@ -109,7 +230,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 var form =
                     '<form action="booking.php" method="post">' +
                     '<input type="hidden" name="name" value="<?php echo (int) $driveways['id']; ?>">' +
-                    '<input class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" type="submit" value="Book Now">' +
+                    '<input class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded-lg mt-2" type="submit" value="Book Now">' +
                     '</form>';
 
                 marker.bindPopup("<b>" + title + "</b><br>" + cost + "<br>" + form);
@@ -117,9 +238,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 //pushes all markers everytime to ensure no driveways are lost.
                 markers.push(marker);
 
-             <?php endwhile; ?>
+             <?php endforeach; ?>
+
+
+            //function to focus on the selected driveway from the sidebar
+            function focusMarker(index) {
+
+                //gets the marker from the array based on the index given
+                var marker = markers[index];
+
+                //checks if the marker exists
+                if (marker) {
+
+                    //centers the map based on the markers coordinates
+                    map.setView(marker.getLatLng(), 18);
+
+                    //opens the popup of the selected driveway
+                    marker.openPopup();
+
+                }
+
+            }
 
         </script>
 
-    </div>
+    </main>
+
 </body>
+
+</html>
