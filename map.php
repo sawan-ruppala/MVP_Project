@@ -15,8 +15,7 @@ $long = -123.1207;
 
 //Selects all the driveways
 //get the driveway info from the database
-$stmt = $conn->prepare("SELECT * FROM driveways WHERE owner_id != ? AND status = 'open'");
-$stmt->bind_param("i", $user_id);
+$stmt = $conn->prepare("SELECT * FROM driveways WHERE status = 'open'");
 $stmt->execute();
 $driveway = $stmt->get_result();
 
@@ -132,6 +131,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <?php echo htmlspecialchars($driveways['title']); ?>
                             </h3>
 
+                                <!--displays your driveway in top right of listing if driveway is owned by user  -->
+                                <?php if ($driveways["owner_id"] == $user_id): ?>
+
+                                    <span class="bg-blue-50 text-blue-700 text-xs font-medium px-2 py-1 rounded-full">
+                                        Your Driveway
+                                    </span>
+                                
+                                    <?php endif; ?>
                             <span class="bg-green-50 text-green-700 text-xs font-medium px-2 py-1 rounded-full">
                                 Open
                             </span>
